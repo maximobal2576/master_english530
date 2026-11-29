@@ -1,0 +1,142 @@
+---
+import { Instagram, MessageCircle, Mail, ArrowUpRight } from 'lucide-astro';
+
+const footerLinks = [
+  { href: '/', es: 'Home', en: 'Home' },
+  { href: '/ingles', es: 'Inglés (Adultos / Teens)', en: 'English (Adults / Teens)' },
+  { href: '/empresas', es: 'Empresas (ESP)', en: 'Companies (ESP)' },
+  { href: '/espanol-extranjeros', es: 'Español para Extranjeros', en: 'Spanish for Foreigners' },
+  { href: '/recursos', es: 'Recursos Digitales & Test', en: 'Digital Resources & Test' },
+  { href: '/contacto', es: 'Contacto', en: 'Contact' },
+];
+---
+
+<footer class="relative z-10 bg-sand/80 border-t border-forest/10 mt-14 sm:mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
+    <div class="space-y-4">
+      <a href="/" class="inline-flex items-center gap-3">
+        <img
+          src="/images/logo-masterenglish.jpg"
+          alt="Logo MasterEnglish"
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+          class="w-10 h-10 rounded-full object-cover border border-ochre/30"
+        />
+        <span class="font-serif text-2xl text-forest">
+          master<span class="italic text-rose">English</span>
+        </span>
+      </a>
+      <p
+        class="text-sm text-olive leading-relaxed"
+        data-es="Lic. Natalia I. López Nieva · 20 años de experiencia formando hablantes seguros en inglés y español."
+        data-en="B.A. Natalia I. López Nieva · 20 years of experience helping students speak English and Spanish with confidence."
+      >
+        Lic. Natalia I. López Nieva · 20 años de experiencia formando hablantes seguros en inglés y español.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <p
+        class="text-xs font-semibold tracking-widest uppercase text-ochre"
+        data-es="Navegación"
+        data-en="Navigation"
+      >
+        Navegación
+      </p>
+      <ul class="grid grid-cols-1 gap-1.5 text-sm text-forest/90">
+        {footerLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              data-es={link.es}
+              data-en={link.en}
+              class="inline-block py-1 hover:text-rose underline-offset-4 hover:underline transition-colors cursor-pointer"
+            >
+              {link.es}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="space-y-3">
+      <p
+        class="text-xs font-semibold tracking-widest uppercase text-ochre"
+        data-es="Contacto directo"
+        data-en="Direct contact"
+      >
+        Contacto directo
+      </p>
+      <div class="space-y-2.5 text-sm text-forest">
+        <a
+          href="https://wa.me/5493875648591"
+          target="_blank"
+          rel="noopener"
+          class="group flex items-center justify-between gap-3 rounded-xl bg-cream/90 border border-forest/12 px-3.5 py-2.5 shadow-2xs hover:border-rose/60 hover:bg-cream transition-all cursor-pointer"
+        >
+          <span class="flex items-center gap-2.5 font-medium">
+            <MessageCircle class="w-4 h-4 text-rose shrink-0" />
+            <span>WhatsApp · 387-5648591</span>
+          </span>
+          <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+        </a>
+
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=masterenglish530@gmail.com&su=Consulta%20clases%20MasterEnglish"
+          target="_blank"
+          rel="noopener"
+          class="group flex items-center justify-between gap-3 rounded-xl bg-cream/90 border border-forest/12 px-3.5 py-2.5 shadow-2xs hover:border-rose/60 hover:bg-cream transition-all cursor-pointer"
+        >
+          <span class="flex items-center gap-2.5 font-medium truncate">
+            <Mail class="w-4 h-4 text-ochre shrink-0" />
+            <span class="truncate">masterenglish530@gmail.com</span>
+          </span>
+          <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+        </a>
+
+        <a
+          href="https://instagram.com/masterenglish530"
+          target="_blank"
+          rel="noopener"
+          class="group flex items-center justify-between gap-3 rounded-xl bg-cream/90 border border-forest/12 px-3.5 py-2.5 shadow-2xs hover:border-rose/60 hover:bg-cream transition-all cursor-pointer"
+        >
+          <span class="flex items-center gap-2.5 font-medium">
+            <Instagram class="w-4 h-4 text-rose shrink-0" />
+            <span>@masterenglish530</span>
+          </span>
+          <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-forest/10 pt-5 pb-24 sm:pb-20 px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-olive/85">
+      <p>
+        © {new Date().getFullYear()} MasterEnglish — Lic. Natalia I. López Nieva.
+      </p>
+      <nav aria-label="Enlaces legales" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/privacidad" data-es="Política de Privacidad" data-en="Privacy Policy" class="hover:text-forest underline-offset-4 hover:underline">
+          Política de Privacidad
+        </a>
+        <a href="/cookies" data-es="Política de Cookies" data-en="Cookie Policy" class="hover:text-forest underline-offset-4 hover:underline">
+          Política de Cookies
+        </a>
+        <a href="/terminos" data-es="Términos y Condiciones" data-en="Terms & Conditions" class="hover:text-forest underline-offset-4 hover:underline">
+          Términos y Condiciones
+        </a>
+        <button
+          type="button"
+          onclick="openCookieBanner()"
+          data-es="Configurar cookies"
+          data-en="Cookie settings"
+          class="hover:text-forest underline-offset-4 hover:underline cursor-pointer"
+        >
+          Configurar cookies
+        </button>
+      </nav>
+    </div>
+  </div>
+</footer>

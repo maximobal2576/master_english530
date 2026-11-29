@@ -1,0 +1,253 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'MasterEnglish — Lic. Natalia I. López Nieva',
+  description = 'Instituto de inglés virtual con 20 años de experiencia. Clases privadas y grupales para adultos, teens, empresas y español para extranjeros.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/jpeg" href="/images/logo-masterenglish.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body class="min-h-screen flex flex-col bg-cream text-olive antialiased overflow-x-hidden selection:bg-rose/20 selection:text-forest">
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Botón flotante fijo abajo a la derecha: Agenda tu Clase Gratis -->
+    <button
+      type="button"
+      onclick="openCalendly(event)"
+      aria-label="Agenda tu Clase Gratis en Calendly"
+      class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-forest hover:bg-forest/95 text-cream pl-4 pr-2.5 py-2 shadow-xl border border-ochre/45 hover:-translate-y-0.5 hover:shadow-2xl transition-all cursor-pointer group"
+    >
+      <span
+        class="text-xs sm:text-sm font-medium tracking-wide"
+        data-es="Agenda tu Clase"
+        data-en="Book your Class"
+      >
+        Agenda tu Clase
+      </span>
+      <span
+        class="gratis-badge rounded-full bg-rose text-cream px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider"
+        data-es="Gratis"
+        data-en="Free"
+      >
+        Gratis
+      </span>
+    </button>
+
+    <!-- Banner de Consentimiento de Cookies (a la izquierda en desktop para no tapar el botón flotante) -->
+    <div
+      id="cookie-banner"
+      role="dialog"
+      aria-label="Aviso de cookies"
+      class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:max-w-md z-50 rounded-3xl bg-forest text-cream p-5 sm:p-6 shadow-xl border border-cream/15 space-y-4"
+    >
+      <div class="space-y-1.5">
+        <p class="font-serif text-lg text-warm" data-es="Tu privacidad y cookies" data-en="Your privacy & cookies">
+          Tu privacidad y cookies
+        </p>
+        <p
+          class="text-xs sm:text-sm text-cream/85 leading-relaxed"
+          data-es="Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly al agendar tu clase."
+          data-en="We use essential storage to remember your language. If you accept, we enable the embedded Calendly booking widget when you schedule a class."
+        >
+          Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly al agendar tu clase.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <a
+          href="/cookies"
+          data-es="Ver política"
+          data-en="Cookie policy"
+          class="text-xs text-warm underline underline-offset-4 hover:text-cream"
+        >
+          Ver política
+        </a>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="cookie-essential-btn"
+            data-es="Solo esenciales"
+            data-en="Essential only"
+            class="rounded-full border border-cream/30 px-3.5 py-1.5 text-xs font-medium text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+          >
+            Solo esenciales
+          </button>
+          <button
+            type="button"
+            id="cookie-accept-btn"
+            data-es="Aceptar"
+            data-en="Accept"
+            class="rounded-full bg-warm text-forest px-4 py-1.5 text-xs font-semibold hover:bg-cream transition-colors cursor-pointer"
+          >
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      // Gestión de consentimiento de cookies
+      const cookieBanner = document.getElementById('cookie-banner');
+      const cookieAcceptBtn = document.getElementById('cookie-accept-btn');
+      const cookieEssentialBtn = document.getElementById('cookie-essential-btn');
+
+      window.openCookieBanner = function () {
+        if (cookieBanner) cookieBanner.classList.remove('hidden');
+      };
+
+      function saveCookieChoice(value) {
+        localStorage.setItem('me_cookie_consent', value);
+        if (cookieBanner) cookieBanner.classList.add('hidden');
+      }
+
+      if (!localStorage.getItem('me_cookie_consent')) {
+        if (cookieBanner) cookieBanner.classList.remove('hidden');
+      }
+
+      if (cookieAcceptBtn) {
+        cookieAcceptBtn.addEventListener('click', () => saveCookieChoice('all'));
+      }
+      if (cookieEssentialBtn) {
+        cookieEssentialBtn.addEventListener('click', () => saveCookieChoice('essential'));
+      }
+
+      // Carga diferida de Calendly (si rechazó cookies de terceros, abre directo el enlace externo)
+      let calendlyPromise = null;
+      function loadCalendlyAssets() {
+        if (window.Calendly) return Promise.resolve();
+        if (calendlyPromise) return calendlyPromise;
+        calendlyPromise = new Promise((resolve) => {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = 'https://assets.calendly.com/assets/external/widget.css';
+          document.head.appendChild(link);
+
+          const script = document.createElement('script');
+          script.src = 'https://assets.calendly.com/assets/external/widget.js';
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => resolve();
+          document.body.appendChild(script);
+        });
+        return calendlyPromise;
+      }
+
+      window.openCalendly = async function (e) {
+        if (e) e.preventDefault();
+        const calendlyUrl = 'https://calendly.com/masterenglish530';
+        const consent = localStorage.getItem('me_cookie_consent');
+        if (consent === 'essential') {
+          window.open(calendlyUrl, '_blank', 'noopener');
+          return;
+        }
+        await loadCalendlyAssets();
+        if (window.Calendly) {
+          window.Calendly.initPopupWidget({ url: calendlyUrl });
+        } else {
+          window.open(calendlyUrl, '_blank', 'noopener');
+        }
+      };
+
+      // Pulsador único de idioma (ES <-> EN) resistente a múltiples clics rápidos
+      const langToggleBtns = document.querySelectorAll('[data-lang-toggle]');
+      const langLabels = document.querySelectorAll('[data-lang-label]');
+      let currentLang = localStorage.getItem('me_lang') || 'es';
+      let langSwapTimer = null;
+
+      function setTranslatedText(el, lang) {
+        const nextText = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-es');
+        if (nextText !== null) el.textContent = nextText;
+      }
+
+      function updateLangUI(lang, animate) {
+        currentLang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+        localStorage.setItem('me_lang', lang);
+        langLabels.forEach((lbl) => {
+          lbl.textContent = lang === 'en' ? 'EN' : 'ES';
+        });
+
+        const translatables = document.querySelectorAll('[data-es][data-en]');
+
+        if (langSwapTimer) {
+          clearTimeout(langSwapTimer);
+          langSwapTimer = null;
+        }
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!animate || reduceMotion || !Element.prototype.animate) {
+          translatables.forEach((el) => setTranslatedText(el, lang));
+          return;
+        }
+
+        translatables.forEach((el) => {
+          el.getAnimations().forEach((anim) => anim.cancel());
+          el.animate(
+            [
+              { opacity: 1, transform: 'translateX(0px)' },
+              { opacity: 0, transform: 'translateX(8px)' },
+            ],
+            { duration: 90, easing: 'ease-out', fill: 'forwards' }
+          );
+        });
+
+        langSwapTimer = setTimeout(() => {
+          langSwapTimer = null;
+          const targetLang = currentLang;
+          translatables.forEach((el) => {
+            el.getAnimations().forEach((anim) => anim.cancel());
+            setTranslatedText(el, targetLang);
+            el.animate(
+              [
+                { opacity: 0, transform: 'translateX(-8px)' },
+                { opacity: 1, transform: 'translateX(0px)' },
+              ],
+              { duration: 140, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+          });
+        }, 95);
+      }
+
+      updateLangUI(currentLang, false);
+      langToggleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextLang = currentLang === 'es' ? 'en' : 'es';
+          updateLangUI(nextLang, true);
+        });
+      });
+    </script>
+  </body>
+</html>

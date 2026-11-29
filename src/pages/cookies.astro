@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Política de Cookies — MasterEnglish">
+  <article class="py-14 sm:py-20 px-4 sm:px-8 max-w-4xl mx-auto space-y-8">
+    <header class="space-y-3 border-b border-forest/10 pb-6">
+      <p class="text-xs font-semibold tracking-widest uppercase text-rose" data-es="Información Legal" data-en="Legal Information">
+        Información Legal
+      </p>
+      <h1 class="font-serif text-3xl sm:text-5xl text-forest" data-es="Política de Cookies" data-en="Cookie Policy">
+        Política de Cookies
+      </h1>
+      <p class="text-sm text-olive" data-es="Última actualización: Noviembre 2026" data-en="Last updated: November 2026">
+        Última actualización: Noviembre 2026
+      </p>
+    </header>
+
+    <div class="space-y-6 text-sm sm:text-base text-olive leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="font-serif text-xl sm:text-2xl text-forest" data-es="1. ¿Qué tecnologías utilizamos?" data-en="1. What technologies do we use?">
+          1. ¿Qué tecnologías utilizamos?
+        </h2>
+        <p
+          data-es="Este sitio web no utiliza cookies publicitarias, de perfilado ni herramientas de analítica invasiva. Empleamos únicamente almacenamiento técnico local del navegador para recordar tus preferencias básicas."
+          data-en="This website does not use advertising, profiling, or invasive analytics cookies. We only use essential local browser storage to remember your basic preferences."
+        >
+          Este sitio web no utiliza cookies publicitarias, de perfilado ni herramientas de analítica invasiva. Empleamos únicamente almacenamiento técnico local del navegador para recordar tus preferencias básicas.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="font-serif text-xl sm:text-2xl text-forest" data-es="2. Detalle de elementos activos" data-en="2. Active Storage & Cookies">
+          2. Detalle de elementos activos
+        </h2>
+        <div class="rounded-2xl bg-sand p-5 border border-forest/8 space-y-3 text-sm">
+          <div>
+            <strong class="text-forest">Esenciales / Funcionales (siempre activas):</strong>
+            <p class="text-olive mt-1">
+              <code>me_lang</code> (guarda tu idioma elegido: Español o Inglés) y <code>me_cookie_consent</code> (guarda tu decisión sobre este aviso).
+            </p>
+          </div>
+          <div>
+            <strong class="text-forest">Terceros bajo solicitud (Calendly):</strong>
+            <p class="text-olive mt-1" data-es="Solo si aceptas las cookies y haces clic en 'Agendar clase', se carga el widget de Calendly para mostrar el calendario interactivo. Si eliges 'Solo esenciales', al reservar te redirigimos de forma directa al enlace externo de Calendly sin cargar scripts en este sitio." data-en="Only if you accept cookies and click 'Book a class', the Calendly widget is loaded on this page. If you select 'Essential only', booking opens Calendly directly in a new tab without loading third-party scripts here.">
+              Solo si aceptas las cookies y haces clic en "Agendar clase", se carga el widget de Calendly para mostrar el calendario interactivo. Si eliges "Solo esenciales", al reservar te redirigimos de forma directa al enlace externo de Calendly sin cargar scripts en este sitio.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="font-serif text-xl sm:text-2xl text-forest" data-es="3. Cambiar tu preferencia" data-en="3. Manage Your Preference">
+          3. Cambiar tu preferencia
+        </h2>
+        <p data-es="Puedes modificar o revocar tu consentimiento en cualquier momento desde el siguiente botón o desde el enlace 'Configurar cookies' al pie de la página:" data-en="You can change or withdraw your consent at any time using the button below or via the 'Cookie settings' link in the footer:">
+          Puedes modificar o revocar tu consentimiento en cualquier momento desde el siguiente botón o desde el enlace "Configurar cookies" al pie de la página:
+        </p>
+        <button
+          type="button"
+          onclick="openCookieBanner()"
+          class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-5 py-2.5 text-sm font-medium hover:bg-forest/90 transition-colors cursor-pointer"
+        >
+          <span data-es="Configurar preferencias de cookies" data-en="Manage cookie preferences">Configurar preferencias de cookies</span>
+        </button>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
