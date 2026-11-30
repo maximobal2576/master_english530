@@ -34,7 +34,7 @@ const navLinks = [
     </a>
 
     <!-- Navegación Desktop -->
-    <nav class="hidden lg:flex items-center gap-6">
+    <nav class="hidden xl:flex items-center gap-3.5 2xl:gap-6">
       {navLinks.map((link) => {
         const normalizedLink = normalizePath(link.href);
         const active = currentPath === normalizedLink || (normalizedLink !== '/' && currentPath.startsWith(normalizedLink + '/'));
@@ -44,7 +44,7 @@ const navLinks = [
             data-es={link.es}
             data-en={link.en}
             class:list={[
-              'text-sm font-medium transition-colors whitespace-nowrap',
+              'text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap',
               active ? 'text-rose-ink font-semibold nav-active-underline' : 'text-forest/80 hover:text-forest',
             ]}
           >
@@ -55,7 +55,7 @@ const navLinks = [
     </nav>
 
     <!-- Acciones Desktop: Pulsador único de idioma + Calendly -->
-    <div class="hidden lg:flex items-center gap-3 shrink-0">
+    <div class="hidden xl:flex items-center gap-2.5 2xl:gap-3 shrink-0">
       <button
         type="button"
         data-lang-toggle
@@ -86,7 +86,7 @@ const navLinks = [
     </div>
 
     <!-- Controles Móvil: Pulsador único de idioma justo al lado del botón hamburguesa -->
-    <div class="flex lg:hidden items-center gap-2 shrink-0">
+    <div class="flex xl:hidden items-center gap-2 shrink-0">
       <button
         type="button"
         data-lang-toggle
@@ -110,7 +110,7 @@ const navLinks = [
   </div>
 
   <!-- Drawer Móvil con apertura/cierre suave -->
-  <div id="mobile-menu" data-open="false" class="drawer-collapse lg:hidden bg-cream shadow-md overscroll-contain">
+  <div id="mobile-menu" data-open="false" class="drawer-collapse xl:hidden bg-cream shadow-md overscroll-contain">
     <div class="drawer-inner">
       <div class="border-t border-forest/10 px-4 py-4 space-y-4">
         <nav class="flex flex-col divide-y divide-forest/8">
