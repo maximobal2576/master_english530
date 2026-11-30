@@ -1,0 +1,224 @@
+name: Uptime Monitor - MasterEnglish
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: uptime-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-uptime:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar disponibilidad de MasterEnglish
+        id: check
+        run: |
+          set -uo pipefail
+
+          MAX_RETRIES=3
+          MAX_ATTEMPTS=$((MAX_RETRIES + 1))
+          RETRY_DELAY=10
+          TIMEOUT_SECONDS=15
+          CHECKED_AT_UTC="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+
+          FAILED_URLS=""
+          FAILURE_DETAILS=""
+          HAS_FAILURE=0
+
+          check_endpoint() {
+            local url="$1"
+            local expected_code="$2"
+            local required_text="${3:-}"
+            local attempt=1
+            local last_reason=""
+
+            while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+              local body_file
+              body_file="$(mktemp)"
+              local http_code
+              local curl_exit=0
+
+              http_code="$(curl -sS --max-time "$TIMEOUT_SECONDS" -o "$body_file" -w "%{http_code}" "$url")" || curl_exit=$?
+
+              if [ "$curl_exit" -eq 0 ] && [ "$http_code" = "$expected_code" ]; then
+                if [ -z "$required_text" ] || grep -qF "$required_text" "$body_file"; then
+                  echo "[OK] $url -> HTTP $http_code (intento $attempt/$MAX_ATTEMPTS)"
+                  rm -f "$body_file"
+                  return 0
+                else
+                  last_reason="HTTP $http_code pero no se encontró el texto esperado '$required_text'"
+                fi
+              else
+                if [ "$curl_exit" -ne 0 ]; then
+                  last_reason="Error de red/timeout curl (exit $curl_exit, HTTP $http_code)"
+                else
+                  last_reason="HTTP esperado $expected_code, recibido $http_code"
+                fi
+              fi
+
+              rm -f "$body_file"
+              echo "[WARN] $url falló en intento $attempt/$MAX_ATTEMPTS: $last_reason"
+
+              if [ "$attempt" -lt "$MAX_ATTEMPTS" ]; then
+                sleep "$RETRY_DELAY"
+              fi
+              attempt=$((attempt + 1))
+            done
+
+            echo "[FAIL] $url tras $MAX_ATTEMPTS intentos: $last_reason"
+            HAS_FAILURE=1
+            if [ -z "$FAILED_URLS" ]; then
+              FAILED_URLS="$url"
+            else
+              FAILED_URLS="${FAILED_URLS}, ${url}"
+            fi
+            FAILURE_DETAILS="${FAILURE_DETAILS}- \`${url}\`: ${last_reason}\n"
+            return 1
+          }
+
+          check_endpoint "https://web.masterenglish530.workers.dev/" "200" "MasterEnglish" || true
+          check_endpoint "https://web.masterenglish530.workers.dev/contacto/" "200" || true
+          check_endpoint "https://web.masterenglish530.workers.dev/ruta-inexistente-chequeo-404" "404" || true
+
+          {
+            echo "checked_at_utc=$CHECKED_AT_UTC"
+            echo "failed_urls=$FAILED_URLS"
+            echo "failure_details<<EOF_DETAILS"
+            printf "%b" "$FAILURE_DETAILS"
+            echo "EOF_DETAILS"
+          } >> "$GITHUB_OUTPUT"
+
+          if [ "$HAS_FAILURE" -ne 0 ]; then
+            echo "Una o más verificaciones de disponibilidad fallaron."
+            exit 1
+          fi
+
+          echo "Todas las verificaciones de disponibilidad pasaron correctamente."
+
+      - name: Abrir issue de alerta por caída
+        if: failure() && steps.check.outcome == 'failure'
+        uses: actions/github-script@v7
+        env:
+          CHECKED_AT_UTC: ${{ steps.check.outputs.checked_at_utc }}
+          FAILED_URLS: ${{ steps.check.outputs.failed_urls }}
+          FAILURE_DETAILS: ${{ steps.check.outputs.failure_details }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const alertTitle = '[ALERTA CAÍDA] MasterEnglish no responde';
+            const alertLabel = 'alerta-caida';
+            const { owner, repo } = context.repo;
+
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: 'open',
+              per_page: 100
+            });
+
+            const existing = openIssues.find(
+              (issue) =>
+                !issue.pull_request &&
+                (issue.title === alertTitle ||
+                  (issue.labels || []).some((label) => label.name === alertLabel))
+            );
+
+            if (existing) {
+              core.info(`Ya existe un issue abierto (#${existing.number}): ${existing.html_url}`);
+              return;
+            }
+
+            const checkedAt = process.env.CHECKED_AT_UTC || new Date().toISOString();
+            const failedUrls = process.env.FAILED_URLS || 'https://web.masterenglish530.workers.dev/';
+            const failureDetails = process.env.FAILURE_DETAILS || 'Sin detalles adicionales.';
+            const runUrl = process.env.RUN_URL;
+
+            const body = [
+              '## Alerta automática de caída detectada',
+              '',
+              `- **Fecha (UTC):** ${checkedAt}`,
+              `- **URL(s) afectada(s):** ${failedUrls}`,
+              `- **Ejecución del monitor:** ${runUrl}`,
+              '',
+              '### Detalle de las comprobaciones fallidas',
+              failureDetails.trim(),
+              '',
+              '> Este issue se cerrará automáticamente cuando el monitor vuelva a verificar que todos los endpoints responden correctamente.'
+            ].join('\n');
+
+            const created = await github.rest.issues.create({
+              owner,
+              repo,
+              title: alertTitle,
+              body,
+              labels: [alertLabel]
+            });
+
+            core.info(`Issue de alerta creado (#${created.data.number}): ${created.data.html_url}`);
+
+      - name: Cerrar issue de caída tras recuperación
+        if: success()
+        uses: actions/github-script@v7
+        env:
+          CHECKED_AT_UTC: ${{ steps.check.outputs.checked_at_utc }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const alertTitle = '[ALERTA CAÍDA] MasterEnglish no responde';
+            const alertLabel = 'alerta-caida';
+            const { owner, repo } = context.repo;
+
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: 'open',
+              per_page: 100
+            });
+
+            const matchingIssues = openIssues.filter(
+              (issue) =>
+                !issue.pull_request &&
+                (issue.title === alertTitle ||
+                  (issue.labels || []).some((label) => label.name === alertLabel))
+            );
+
+            if (matchingIssues.length === 0) {
+              core.info('No hay issues de caída abiertos para cerrar.');
+              return;
+            }
+
+            const checkedAt = process.env.CHECKED_AT_UTC || new Date().toISOString();
+            const runUrl = process.env.RUN_URL;
+
+            for (const issue of matchingIssues) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: issue.number,
+                body: [
+                  '## Servicio recuperado',
+                  '',
+                  `El monitor sintético confirmó que todos los endpoints de \`https://web.masterenglish530.workers.dev\` volvieron a responder correctamente.`,
+                  '',
+                  `- **Fecha de recuperación (UTC):** ${checkedAt}`,
+                  `- **Ejecución del monitor:** ${runUrl}`
+                ].join('\n')
+              });
+
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: issue.number,
+                state: 'closed',
+                state_reason: 'completed'
+              });
+
+              core.info(`Issue #${issue.number} cerrado tras recuperación.`);
+            }

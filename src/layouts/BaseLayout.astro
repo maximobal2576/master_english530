@@ -25,6 +25,18 @@ const ogImageUrl = Astro.site
   ? new URL(image, Astro.site).toString()
   : new URL(image, Astro.url).toString();
 const gaId = import.meta.env.PUBLIC_GA_ID || '';
+const siteUrl = Astro.site?.toString() || 'https://web.masterenglish530.workers.dev';
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'MasterEnglish',
+  url: siteUrl,
+  logo: new URL('/images/logo-masterenglish.jpg', siteUrl).toString(),
+  description,
+  email: 'masterenglish530@gmail.com',
+  telephone: '+5493875648591',
+  sameAs: ['https://instagram.com/masterenglish530'],
+};
 ---
 
 <!doctype html>
@@ -47,6 +59,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
     <link rel="icon" type="image/jpeg" href="/images/logo-masterenglish.jpg" />
     <link rel="dns-prefetch" href="https://assets.calendly.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,7 +116,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
           <a
-            href="/cookies"
+            href="/cookies/"
             data-vt-shared
             data-es="Ver política"
             data-en="Cookie policy"
@@ -234,6 +247,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
 
         function updateLangUI(lang, animate, labelsOverride) {
           currentLang = lang;
+          document.documentElement.lang = lang;
           document.documentElement.setAttribute('data-lang', lang);
           localStorage.setItem('me_lang', lang);
           const langLabels = labelsOverride || document.querySelectorAll('[data-lang-label]');

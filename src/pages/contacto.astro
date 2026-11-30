@@ -3,11 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-astro';
 ---
 
-<BaseLayout title="Contacto — MasterEnglish">
+<BaseLayout
+  title="Contacto — MasterEnglish"
+  description="Agenda tu entrevista inicial y primera clase gratuita en Calendly, o comunícate por WhatsApp y correo con MasterEnglish para iniciar tus clases."
+>
   <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-4xl mx-auto space-y-10">
     <div class="space-y-4">
       <p
-        class="text-xs font-semibold tracking-widest uppercase text-rose"
+        class="text-xs font-semibold tracking-widest uppercase text-rose-ink"
         data-es="Contacto"
         data-en="Contact"
       >
@@ -15,7 +18,7 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
       </p>
       <h1 class="font-serif text-3xl sm:text-5xl text-forest">
         <span data-es="Hablemos de tus" data-en="Let's talk about your">Hablemos de tus</span>{' '}
-        <span class="italic text-rose" data-es="objetivos" data-en="goals">objetivos</span>
+        <span class="italic text-rose-ink" data-es="objetivos" data-en="goals">objetivos</span>
       </h1>
       <p
         class="text-olive text-base sm:text-lg"
@@ -49,7 +52,7 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
           onclick="openCalendly(event)"
           class="inline-flex items-center justify-center gap-2 rounded-full bg-cream text-forest px-6 py-3 text-sm font-semibold hover:bg-warm transition-colors cursor-pointer"
         >
-          <Calendar class="w-4 h-4 text-rose" />
+          <Calendar class="w-4 h-4 text-rose-ink" />
           <span data-es="Abrir Calendly" data-en="Open Calendly">Abrir Calendly</span>
         </button>
       </div>
@@ -70,13 +73,13 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
             class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
           >
             <span class="flex items-center gap-3">
-              <MessageCircle class="w-5 h-5 text-rose shrink-0" />
+              <MessageCircle class="w-5 h-5 text-rose-ink shrink-0" />
               <span>
                 <span class="block text-[11px] uppercase tracking-wider text-olive">WhatsApp</span>
                 <strong class="text-forest">387-5648591</strong>
               </span>
             </span>
-            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
           </a>
 
           <a
@@ -92,7 +95,7 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
                 <strong class="text-forest block truncate">masterenglish530@gmail.com</strong>
               </span>
             </span>
-            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
           </a>
 
           <a
@@ -102,13 +105,13 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
             class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
           >
             <span class="flex items-center gap-3">
-              <Instagram class="w-5 h-5 text-rose shrink-0" />
+              <Instagram class="w-5 h-5 text-rose-ink shrink-0" />
               <span>
                 <span class="block text-[11px] uppercase tracking-wider text-olive">Instagram</span>
                 <strong class="text-forest">@masterenglish530</strong>
               </span>
             </span>
-            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
           </a>
         </div>
       </div>

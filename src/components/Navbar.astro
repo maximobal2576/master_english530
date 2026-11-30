@@ -1,15 +1,16 @@
 ---
 import { Calendar, Menu, Languages } from 'lucide-astro';
 
-const currentPath = Astro.url.pathname;
+const normalizePath = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, ''));
+const currentPath = normalizePath(Astro.url.pathname);
 
 const navLinks = [
   { href: '/', es: 'Home', en: 'Home' },
-  { href: '/ingles', es: 'Inglés (Adultos/Teens)', en: 'English (Adults/Teens)' },
-  { href: '/empresas', es: 'Empresas', en: 'Companies' },
-  { href: '/espanol-extranjeros', es: 'Español Extranjeros', en: 'Spanish for Foreigners' },
-  { href: '/recursos', es: 'Recursos Digitales', en: 'Digital Resources' },
-  { href: '/contacto', es: 'Contacto', en: 'Contact' },
+  { href: '/ingles/', es: 'Inglés (Adultos/Teens)', en: 'English (Adults/Teens)' },
+  { href: '/empresas/', es: 'Empresas', en: 'Companies' },
+  { href: '/espanol-extranjeros/', es: 'Español Extranjeros', en: 'Spanish for Foreigners' },
+  { href: '/recursos/', es: 'Recursos Digitales', en: 'Digital Resources' },
+  { href: '/contacto/', es: 'Contacto', en: 'Contact' },
 ];
 ---
 
@@ -35,7 +36,8 @@ const navLinks = [
     <!-- Navegación Desktop -->
     <nav class="hidden lg:flex items-center gap-6">
       {navLinks.map((link) => {
-        const active = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+        const normalizedLink = normalizePath(link.href);
+        const active = currentPath === normalizedLink || (normalizedLink !== '/' && currentPath.startsWith(normalizedLink + '/'));
         return (
           <a
             href={link.href}
@@ -61,7 +63,7 @@ const navLinks = [
         title="Cambiar entre Español e Inglés"
         class="inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-sand/80 hover:bg-sand px-3 py-1.5 text-xs font-semibold text-forest transition-colors cursor-pointer"
       >
-        <Languages class="w-3.5 h-3.5 text-rose" />
+        <Languages class="w-3.5 h-3.5 text-rose-ink" />
         <span data-lang-label>ES</span>
       </button>
 
@@ -92,7 +94,7 @@ const navLinks = [
         title="Cambiar entre Español e Inglés"
         class="inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-sand/80 hover:bg-sand px-3 py-1.5 text-xs font-semibold text-forest transition-colors cursor-pointer"
       >
-        <Languages class="w-3.5 h-3.5 text-rose" />
+        <Languages class="w-3.5 h-3.5 text-rose-ink" />
         <span data-lang-label>ES</span>
       </button>
       <button
@@ -113,7 +115,8 @@ const navLinks = [
       <div class="border-t border-forest/10 px-4 py-4 space-y-4">
         <nav class="flex flex-col divide-y divide-forest/8">
           {navLinks.map((link) => {
-            const active = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+            const normalizedLink = normalizePath(link.href);
+            const active = currentPath === normalizedLink || (normalizedLink !== '/' && currentPath.startsWith(normalizedLink + '/'));
             return (
               <a
                 href={link.href}
