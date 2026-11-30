@@ -52,6 +52,11 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
       rel="stylesheet"
       media="print"
@@ -70,7 +75,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
     class="min-h-screen flex flex-col bg-cream text-olive antialiased selection:bg-rose/20 selection:text-forest"
   >
     <Navbar />
-    <main class="flex-1">
+    <main class="flex-1" style="view-transition-name: vt-main;">
       <slot />
     </main>
     <Footer />
@@ -80,6 +85,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
       id="cookie-banner"
       role="dialog"
       aria-label="Aviso de cookies"
+      style={!Astro.url.pathname.startsWith('/cookies') ? 'view-transition-name: vt-box-cookies;' : undefined}
       class="hidden fixed bottom-0 inset-x-0 z-50 bg-forest/95 backdrop-blur-md text-cream border-t border-cream/15 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
     >
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -98,6 +104,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
         <div class="flex flex-wrap items-center gap-3 shrink-0">
           <a
             href="/cookies"
+            data-vt-shared
             data-es="Ver política"
             data-en="Cookie policy"
             class="text-xs text-warm underline underline-offset-4 hover:text-cream"
@@ -322,8 +329,22 @@ const gaId = import.meta.env.PUBLIC_GA_ID || '';
 
         initPageUI();
         window.addEventListener('resize', syncCookieBannerPadding);
+        document.addEventListener('astro:before-preparation', (event) => {
+          const isBack = event.navigationType === 'traverse' || event.direction === 'back';
+          const src = event.sourceElement;
+          const isShared = !isBack && Boolean(src && typeof src.closest === 'function' && src.closest('[data-vt-shared]'));
+          window.__meCrossfadeOnly = !isShared;
+          document.documentElement.classList.toggle('vt-crossfade-only', window.__meCrossfadeOnly);
+        });
         document.addEventListener('astro:after-swap', () => {
+          if (window.__meCrossfadeOnly) {
+            document.documentElement.classList.add('vt-crossfade-only');
+          }
           initPageUI();
+        });
+        document.addEventListener('astro:after-transition', () => {
+          window.__meCrossfadeOnly = false;
+          document.documentElement.classList.remove('vt-crossfade-only');
         });
         document.addEventListener('astro:page-load', () => {
           initPageUI();

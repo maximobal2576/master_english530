@@ -44,7 +44,7 @@ import { Calendar, Clock, Users, Video, CheckCircle2, ArrowRight, Play, Award } 
             href="/recursos"
             class="inline-flex items-center justify-center gap-2 rounded-full border border-forest/20 bg-sand/70 text-forest px-6 py-3.5 text-sm sm:text-base font-medium hover:bg-sand transition-colors"
           >
-            <span style="view-transition-name: vt-test-gratuito;" data-es="Test de nivel gratuito" data-en="Free level test">Test de nivel gratuito</span>
+            <span data-es="Test de nivel gratuito" data-en="Free level test">Test de nivel gratuito</span>
             <ArrowRight class="w-4 h-4 text-rose-ink" />
           </a>
         </div>
@@ -230,7 +230,7 @@ import { Calendar, Clock, Users, Video, CheckCircle2, ArrowRight, Play, Award } 
         <a href="/ingles" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 border-t border-forest/12 items-baseline transition-colors hover:bg-sand/40 -mx-3 px-3 rounded-lg">
           <div class="md:col-span-5 space-y-1">
             <span class="text-xs font-semibold tracking-widest uppercase text-ochre-ink block" data-es="Adultos & Teens" data-en="Adults & Teens">Adultos & Teens</span>
-            <h3 style="view-transition-name: vt-ingles-adultos; width: fit-content;" class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Inglés para adultos desde 0" data-en="English for adults from scratch">Inglés para adultos desde 0</h3>
+            <h3 class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Inglés para adultos desde 0" data-en="English for adults from scratch">Inglés para adultos desde 0</h3>
           </div>
           <p
             class="md:col-span-5 text-sm text-olive leading-relaxed"
@@ -250,7 +250,7 @@ import { Calendar, Clock, Users, Video, CheckCircle2, ArrowRight, Play, Award } 
         <a href="/empresas" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 border-t border-forest/12 items-baseline transition-colors hover:bg-sand/40 -mx-3 px-3 rounded-lg">
           <div class="md:col-span-5 space-y-1">
             <span class="text-xs font-semibold tracking-widest uppercase text-rose-ink block" data-es="Fines Específicos (ESP)" data-en="Specific Purposes (ESP)">Fines Específicos (ESP)</span>
-            <h3 style="view-transition-name: vt-esp-empresas; width: fit-content;" class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Inglés profesional y corporativo" data-en="Professional & corporate English">Inglés profesional y corporativo</h3>
+            <h3 class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Inglés profesional y corporativo" data-en="Professional & corporate English">Inglés profesional y corporativo</h3>
           </div>
           <p
             class="md:col-span-5 text-sm text-olive leading-relaxed"
@@ -270,7 +270,7 @@ import { Calendar, Clock, Users, Video, CheckCircle2, ArrowRight, Play, Award } 
         <a href="/ingles" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 border-t border-forest/12 items-baseline transition-colors hover:bg-sand/40 -mx-3 px-3 rounded-lg">
           <div class="md:col-span-5 space-y-1">
             <span class="text-xs font-semibold tracking-widest uppercase text-ochre-ink block" data-es="Certificaciones" data-en="Certifications">Certificaciones</span>
-            <h3 style="view-transition-name: vt-ingles-certificaciones; width: fit-content;" class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Preparación para exámenes internacionales" data-en="International exam preparation">Preparación para exámenes internacionales</h3>
+            <h3 class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Preparación para exámenes internacionales" data-en="International exam preparation">Preparación para exámenes internacionales</h3>
           </div>
           <p
             class="md:col-span-5 text-sm text-olive leading-relaxed"
@@ -290,7 +290,7 @@ import { Calendar, Clock, Users, Video, CheckCircle2, ArrowRight, Play, Award } 
         <a href="/espanol-extranjeros" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 border-t border-forest/12 items-baseline transition-colors hover:bg-sand/40 -mx-3 px-3 rounded-lg">
           <div class="md:col-span-5 space-y-1">
             <span class="text-xs font-semibold tracking-widest uppercase text-rose-ink block" data-es="Spanish for Expats" data-en="Spanish for Expats">Spanish for Expats</span>
-            <h3 style="view-transition-name: vt-espanol-extranjeros; width: fit-content;" class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Español para extranjeros anglosajones" data-en="Spanish for English-speaking expats">Español para extranjeros anglosajones</h3>
+            <h3 class="font-serif text-xl sm:text-2xl text-forest group-hover:text-rose-ink transition-colors" data-es="Español para extranjeros anglosajones" data-en="Spanish for English-speaking expats">Español para extranjeros anglosajones</h3>
           </div>
           <p
             class="md:col-span-5 text-sm text-olive leading-relaxed"
@@ -355,7 +355,10 @@ import { Calendar, Clock, Users, Video, CheckCircle2, ArrowRight, Play, Award } 
       </div>
 
       <!-- Tarjeta de Precios -->
-      <div class="lg:col-span-5 rounded-3xl bg-forest text-cream p-8 space-y-6 shadow-md">
+      <div
+        style="view-transition-name: vt-box-aranceles;"
+        class="lg:col-span-5 rounded-3xl bg-forest text-cream p-8 space-y-6 shadow-md"
+      >
         <div>
           <h3 class="font-serif text-2xl text-cream" data-es="Valor por clase por alumno" data-en="Rate per class per student">Valor por clase por alumno</h3>
         </div>
@@ -390,6 +393,17 @@ import { Calendar, Clock, Users, Video, CheckCircle2, ArrowRight, Play, Award } 
           <Calendar class="w-4 h-4 text-rose-ink" />
           <span data-es="Agendar entrevista inicial en Calendly" data-en="Book initial interview on Calendly">Agendar entrevista inicial en Calendly</span>
         </button>
+
+        <div class="pt-1 text-center">
+          <a
+            href="/terminos"
+            data-vt-shared
+            class="inline-flex items-center gap-1.5 text-xs text-cream/80 hover:text-warm underline-offset-4 hover:underline transition-colors"
+          >
+            <span data-es="Ver términos, aranceles y cancelaciones" data-en="View terms, rates & cancellations">Ver términos, aranceles y cancelaciones</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </div>
   </section>

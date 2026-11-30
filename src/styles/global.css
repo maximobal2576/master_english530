@@ -112,6 +112,11 @@ h2 [data-es][data-en],
   navigation: auto;
 }
 
+/* Crossfade limpio por defecto cuando se navega por botones de página o Atrás */
+html.vt-crossfade-only [style*="view-transition-name"]:not(header):not(main) {
+  view-transition-name: none !important;
+}
+
 @keyframes vt-title-out {
   from { opacity: 1; }
   to { opacity: 0; }
@@ -123,48 +128,49 @@ h2 [data-es][data-en],
 }
 
 ::view-transition-group(*) {
-  animation-duration: 0.42s;
+  animation-duration: 0.28s;
   animation-timing-function: var(--ease-apple);
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.28s;
-  animation-timing-function: var(--ease-apple);
+  animation: none;
 }
 
-::view-transition-old(vt-test-gratuito),
-::view-transition-new(vt-test-gratuito),
-::view-transition-old(vt-ingles-adultos),
-::view-transition-new(vt-ingles-adultos),
-::view-transition-old(vt-ingles-certificaciones),
-::view-transition-new(vt-ingles-certificaciones),
-::view-transition-old(vt-esp-empresas),
-::view-transition-new(vt-esp-empresas),
-::view-transition-old(vt-espanol-extranjeros),
-::view-transition-new(vt-espanol-extranjeros) {
-  width: auto;
-  height: auto;
-  max-width: none;
-  object-fit: none;
-  object-position: left center;
+::view-transition-old(vt-main) {
+  animation: vt-title-out 0.16s var(--ease-apple) both;
+}
+
+::view-transition-new(vt-main) {
+  animation: vt-title-in 0.22s var(--ease-apple) both;
+}
+
+/* Shared elements precisos y sutiles solo para cuadros de información */
+::view-transition-group(vt-box-aranceles),
+::view-transition-group(vt-box-cookies) {
+  animation-duration: 0.32s;
+  animation-timing-function: var(--ease-apple);
+  overflow: clip;
+}
+
+::view-transition-old(vt-box-aranceles),
+::view-transition-new(vt-box-aranceles),
+::view-transition-old(vt-box-cookies),
+::view-transition-new(vt-box-cookies) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   mix-blend-mode: normal;
 }
 
-::view-transition-old(vt-test-gratuito),
-::view-transition-old(vt-ingles-adultos),
-::view-transition-old(vt-ingles-certificaciones),
-::view-transition-old(vt-esp-empresas),
-::view-transition-old(vt-espanol-extranjeros) {
-  animation: vt-title-out 0.36s var(--ease-apple) both;
+::view-transition-old(vt-box-aranceles),
+::view-transition-old(vt-box-cookies) {
+  animation: vt-title-out 0.22s var(--ease-apple) both;
 }
 
-::view-transition-new(vt-test-gratuito),
-::view-transition-new(vt-ingles-adultos),
-::view-transition-new(vt-ingles-certificaciones),
-::view-transition-new(vt-esp-empresas),
-::view-transition-new(vt-espanol-extranjeros) {
-  animation: vt-title-in 0.36s var(--ease-apple) both;
+::view-transition-new(vt-box-aranceles),
+::view-transition-new(vt-box-cookies) {
+  animation: vt-title-in 0.26s var(--ease-apple) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
