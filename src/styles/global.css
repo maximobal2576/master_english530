@@ -8,40 +8,60 @@
   --color-olive: #4A4A44;
   --color-rose: #CE858A;
   --color-rose-soft: #DF9A9E;
+  --color-rose-ink: #88353E;
   --color-ochre: #A6894C;
+  --color-ochre-ink: #6D5520;
 
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #FBF6F3;
     color: #4A4A44;
     font-family: var(--font-sans);
+  }
+
+  html, body {
+    overflow-x: clip;
+    caret-color: var(--color-forest);
+    scrollbar-color: rgba(35, 56, 46, 0.3) var(--color-cream);
   }
 
   h1, h2, h3, h4, .font-serif {
     font-family: var(--font-serif);
     color: #23382E;
   }
+
+  h1, h2, h3 {
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  a, button {
+    touch-action: manipulation;
+  }
 }
 
-/* Micro-interacción nítida al pasar por encima de un recuadro (sin difuminar el texto) */
+/* Micro-interacción nítida para elementos interactivos */
 .card-lift {
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
+    transform 0.35s var(--ease-apple),
+    box-shadow 0.35s var(--ease-apple);
 }
 
 .card-lift:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 0 0 3px rgba(206, 133, 138, 0.22),
-    0 12px 26px -10px rgba(35, 56, 46, 0.16);
-  border-color: rgba(206, 133, 138, 0.55);
+    0 1px 2px rgba(35, 56, 46, 0.06),
+    0 12px 28px -8px rgba(35, 56, 46, 0.12);
 }
 
 /* Subrayado simple, grueso y pegado al texto para la pestaña activa del menú */
@@ -87,20 +107,64 @@ h2 [data-es][data-en],
   overflow: hidden;
 }
 
-/* Latido sutil para la etiqueta Gratis del botón flotante */
-@keyframes gratis-glow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(223, 154, 158, 0.45);
-    background-color: #CE858A;
-  }
-  50% {
-    box-shadow: 0 0 0 5px rgba(223, 154, 158, 0);
-    background-color: #DF9A9E;
-  }
+/* Cross-Document View Transitions (Shared Element + Apple easing) */
+@view-transition {
+  navigation: auto;
 }
 
-.gratis-badge {
-  animation: gratis-glow 2.4s ease-in-out infinite;
+@keyframes vt-title-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vt-title-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--ease-apple);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: var(--ease-apple);
+}
+
+::view-transition-old(vt-test-gratuito),
+::view-transition-new(vt-test-gratuito),
+::view-transition-old(vt-ingles-adultos),
+::view-transition-new(vt-ingles-adultos),
+::view-transition-old(vt-ingles-certificaciones),
+::view-transition-new(vt-ingles-certificaciones),
+::view-transition-old(vt-esp-empresas),
+::view-transition-new(vt-esp-empresas),
+::view-transition-old(vt-espanol-extranjeros),
+::view-transition-new(vt-espanol-extranjeros) {
+  width: auto;
+  height: auto;
+  max-width: none;
+  object-fit: none;
+  object-position: left center;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(vt-test-gratuito),
+::view-transition-old(vt-ingles-adultos),
+::view-transition-old(vt-ingles-certificaciones),
+::view-transition-old(vt-esp-empresas),
+::view-transition-old(vt-espanol-extranjeros) {
+  animation: vt-title-out 0.36s var(--ease-apple) both;
+}
+
+::view-transition-new(vt-test-gratuito),
+::view-transition-new(vt-ingles-adultos),
+::view-transition-new(vt-ingles-certificaciones),
+::view-transition-new(vt-esp-empresas),
+::view-transition-new(vt-espanol-extranjeros) {
+  animation: vt-title-in 0.36s var(--ease-apple) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -111,7 +175,9 @@ h2 [data-es][data-en],
   .card-lift:hover {
     transform: none;
   }
-  .gratis-badge {
-    animation: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

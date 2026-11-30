@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Página no encontrada | MasterEnglish"
+  description="La página que buscas no existe o fue movida. Regresa al inicio de MasterEnglish."
+  noindex={true}
+>
+  <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      <div class="border-t border-forest/15 pt-10 sm:pt-12">
+        <p
+          class="text-xs uppercase tracking-[0.18em] text-rose font-semibold mb-4"
+          data-es="Error 404"
+          data-en="Error 404"
+        >
+          Error 404
+        </p>
+        <h1
+          class="font-serif text-4xl sm:text-5xl text-forest tracking-tight leading-tight mb-5"
+          data-es="Esta página no está disponible"
+          data-en="This page is not available"
+        >
+          Esta página no está disponible
+        </h1>
+        <p
+          class="text-base sm:text-lg text-olive/85 leading-relaxed max-w-xl mb-9"
+          data-es="Es posible que el enlace haya cambiado o que la dirección no sea correcta. Puedes volver a la página principal para explorar nuestros cursos y clases."
+          data-en="The link may have changed or the address may be incorrect. You can return to the home page to explore our courses and classes."
+        >
+          Es posible que el enlace haya cambiado o que la dirección no sea correcta. Puedes volver a la página principal para explorar nuestros cursos y clases.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-6 py-3 text-sm font-medium hover:bg-forest/90 transition-colors"
+            data-es="Volver al inicio"
+            data-en="Back to home"
+          >
+            Volver al inicio
+          </a>
+          <a
+            href="/#programas"
+            class="inline-flex items-center rounded-full border border-forest/25 px-6 py-3 text-sm font-medium text-forest hover:bg-forest/5 transition-colors"
+            data-es="Ver programas"
+            data-en="View programs"
+          >
+            Ver programas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

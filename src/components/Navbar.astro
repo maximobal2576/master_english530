@@ -13,7 +13,7 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10">
+<header style="view-transition-name: vt-header;" class="sticky top-0 z-40 bg-cream/80 backdrop-blur-xl backdrop-saturate-180 border-b border-forest/10 shadow-[inset_0_-1px_0_rgba(35,56,46,0.06)]">
   <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
     <!-- Logo real MasterEnglish -->
     <a href="/" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
@@ -27,7 +27,7 @@ const navLinks = [
       />
       <div class="leading-none">
         <span class="font-serif text-lg sm:text-2xl tracking-tight text-forest">
-          master<span class="italic text-rose">English</span>
+          master<span class="italic text-rose-ink">English</span>
         </span>
       </div>
     </a>
@@ -43,7 +43,7 @@ const navLinks = [
             data-en={link.en}
             class:list={[
               'text-sm font-medium transition-colors whitespace-nowrap',
-              active ? 'text-rose font-semibold nav-active-underline' : 'text-forest/80 hover:text-forest',
+              active ? 'text-rose-ink font-semibold nav-active-underline' : 'text-forest/80 hover:text-forest',
             ]}
           >
             {link.es}
@@ -68,10 +68,18 @@ const navLinks = [
       <button
         type="button"
         onclick="openCalendly(event)"
-        class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-4 py-2 text-sm font-medium hover:bg-forest/90 transition-colors cursor-pointer shadow-xs"
+        aria-label="Agendar clase gratis en Calendly"
+        class="inline-flex items-center gap-2 rounded-full bg-forest text-cream pl-4 pr-2.5 py-1.5 text-sm font-medium hover:bg-forest/90 active:scale-[0.97] transition-[transform,background-color] duration-150 cursor-pointer shadow-xs"
       >
         <Calendar class="w-4 h-4 text-warm" />
         <span data-es="Agendar clase" data-en="Book a class">Agendar clase</span>
+        <span
+          class="rounded-full bg-warm text-forest px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider"
+          data-es="Gratis"
+          data-en="Free"
+        >
+          Gratis
+        </span>
       </button>
     </div>
 
@@ -100,7 +108,7 @@ const navLinks = [
   </div>
 
   <!-- Drawer Móvil con apertura/cierre suave -->
-  <div id="mobile-menu" data-open="false" class="drawer-collapse lg:hidden bg-cream shadow-md">
+  <div id="mobile-menu" data-open="false" class="drawer-collapse lg:hidden bg-cream shadow-md overscroll-contain">
     <div class="drawer-inner">
       <div class="border-t border-forest/10 px-4 py-4 space-y-4">
         <nav class="flex flex-col divide-y divide-forest/8">
@@ -116,7 +124,7 @@ const navLinks = [
                   data-en={link.en}
                   class:list={[
                     'text-base font-medium',
-                    active ? 'text-rose font-semibold nav-active-underline' : 'text-forest/90 hover:text-rose',
+                    active ? 'text-rose-ink font-semibold nav-active-underline' : 'text-forest/90 hover:text-rose-ink',
                   ]}
                 >
                   {link.es}
@@ -128,10 +136,18 @@ const navLinks = [
         <button
           type="button"
           onclick="openCalendly(event)"
-          class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-forest text-cream px-5 py-3 text-sm font-medium shadow-xs cursor-pointer"
+          aria-label="Agendar clase gratis en Calendly"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-forest text-cream px-5 py-3 text-sm font-medium hover:bg-forest/90 active:scale-[0.97] transition-[transform,background-color] duration-150 shadow-xs cursor-pointer"
         >
           <Calendar class="w-4 h-4 text-warm" />
           <span data-es="Agendar clase" data-en="Book a class">Agendar clase</span>
+          <span
+            class="rounded-full bg-warm text-forest px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider"
+            data-es="Gratis"
+            data-en="Free"
+          >
+            Gratis
+          </span>
         </button>
       </div>
     </div>
@@ -139,13 +155,26 @@ const navLinks = [
 </header>
 
 <script is:inline>
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      const nextOpen = mobileMenu.getAttribute('data-open') !== 'true';
-      mobileMenu.setAttribute('data-open', String(nextOpen));
-      menuBtn.setAttribute('aria-expanded', String(nextOpen));
+  (function () {
+    if (window.__meNavbarBound) return;
+    window.__meNavbarBound = true;
+
+    document.addEventListener('astro:page-load', () => {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (!menuBtn || !mobileMenu) return;
+
+      mobileMenu.setAttribute('data-open', 'false');
+      menuBtn.setAttribute('aria-expanded', 'false');
+
+      if (menuBtn.dataset.bound !== '1') {
+        menuBtn.dataset.bound = '1';
+        menuBtn.addEventListener('click', () => {
+          const nextOpen = mobileMenu.getAttribute('data-open') !== 'true';
+          mobileMenu.setAttribute('data-open', String(nextOpen));
+          menuBtn.setAttribute('aria-expanded', String(nextOpen));
+        });
+      }
     });
-  }
+  })();
 </script>

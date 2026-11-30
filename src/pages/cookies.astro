@@ -22,10 +22,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           1. ¿Qué tecnologías utilizamos?
         </h2>
         <p
-          data-es="Este sitio web no utiliza cookies publicitarias, de perfilado ni herramientas de analítica invasiva. Empleamos únicamente almacenamiento técnico local del navegador para recordar tus preferencias básicas."
-          data-en="This website does not use advertising, profiling, or invasive analytics cookies. We only use essential local browser storage to remember your basic preferences."
+          data-es="Este sitio web no utiliza cookies publicitarias ni de perfilado. Empleamos almacenamiento técnico local del navegador para recordar tus preferencias básicas y, únicamente si otorgas tu consentimiento, habilitamos herramientas opcionales de reserva integrada y analítica agregada."
+          data-en="This website does not use advertising or profiling cookies. We use essential local browser storage to remember your basic preferences and, only if you grant consent, we enable optional embedded booking and aggregated analytics tools."
         >
-          Este sitio web no utiliza cookies publicitarias, de perfilado ni herramientas de analítica invasiva. Empleamos únicamente almacenamiento técnico local del navegador para recordar tus preferencias básicas.
+          Este sitio web no utiliza cookies publicitarias ni de perfilado. Empleamos almacenamiento técnico local del navegador para recordar tus preferencias básicas y, únicamente si otorgas tu consentimiento, habilitamos herramientas opcionales de reserva integrada y analítica agregada.
         </p>
       </section>
 
@@ -35,15 +35,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </h2>
         <div class="rounded-2xl bg-sand p-5 border border-forest/8 space-y-3 text-sm">
           <div>
-            <strong class="text-forest">Esenciales / Funcionales (siempre activas):</strong>
+            <strong class="text-forest" data-es="Esenciales / Funcionales (siempre activas):" data-en="Essential / Functional (always active):">Esenciales / Funcionales (siempre activas):</strong>
             <p class="text-olive mt-1">
               <code>me_lang</code> (guarda tu idioma elegido: Español o Inglés) y <code>me_cookie_consent</code> (guarda tu decisión sobre este aviso).
             </p>
           </div>
           <div>
-            <strong class="text-forest">Terceros bajo solicitud (Calendly):</strong>
+            <strong class="text-forest" data-es="Terceros bajo solicitud (Calendly):" data-en="Third-party on request (Calendly):">Terceros bajo solicitud (Calendly):</strong>
             <p class="text-olive mt-1" data-es="Solo si aceptas las cookies y haces clic en 'Agendar clase', se carga el widget de Calendly para mostrar el calendario interactivo. Si eliges 'Solo esenciales', al reservar te redirigimos de forma directa al enlace externo de Calendly sin cargar scripts en este sitio." data-en="Only if you accept cookies and click 'Book a class', the Calendly widget is loaded on this page. If you select 'Essential only', booking opens Calendly directly in a new tab without loading third-party scripts here.">
               Solo si aceptas las cookies y haces clic en "Agendar clase", se carga el widget de Calendly para mostrar el calendario interactivo. Si eliges "Solo esenciales", al reservar te redirigimos de forma directa al enlace externo de Calendly sin cargar scripts en este sitio.
+            </p>
+          </div>
+          <div>
+            <strong class="text-forest" data-es="Analítica opcional (Google Analytics - GA4):" data-en="Optional analytics (Google Analytics - GA4):">Analítica opcional (Google Analytics - GA4):</strong>
+            <p
+              class="text-olive mt-1"
+              data-es="Medición anónima de visitas y rendimiento del sitio. Se activa exclusivamente si eliges 'Aceptar todas' en el aviso de cookies y permanece bloqueada si seleccionas 'Solo esenciales'."
+              data-en="Anonymous visitor and site performance measurement. It is activated exclusively if you choose 'Accept all' in the cookie banner and remains blocked if you select 'Essential only'."
+            >
+              Medición anónima de visitas y rendimiento del sitio. Se activa exclusivamente si eliges "Aceptar todas" en el aviso de cookies y permanece bloqueada si seleccionas "Solo esenciales".
             </p>
           </div>
         </div>

@@ -4,18 +4,15 @@ import { Calendar, Briefcase } from 'lucide-astro';
 ---
 
 <BaseLayout title="Empresas (ESP) — MasterEnglish">
-  <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-5xl mx-auto space-y-10">
+  <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-5xl mx-auto space-y-12">
     <div class="space-y-4 max-w-2xl">
-      <p
-        class="text-xs font-semibold tracking-widest uppercase text-rose"
-        data-es="Empresas · ESP"
-        data-en="Companies · ESP"
+      <h1
+        class="font-serif text-3xl sm:text-5xl text-forest min-w-0 break-words"
+        style="view-transition-name: vt-esp-empresas; width: fit-content;"
+        data-es="Inglés con fines específicos para tu equipo"
+        data-en="English for specific purposes for your team"
       >
-        Empresas · ESP
-      </p>
-      <h1 class="font-serif text-3xl sm:text-5xl text-forest">
-        <span data-es="Inglés con fines específicos" data-en="English for specific purposes">Inglés con fines específicos</span>{' '}
-        <span class="italic text-rose" data-es="para tu equipo" data-en="for your team">para tu equipo</span>
+        Inglés con fines específicos para tu equipo
       </h1>
       <p
         class="text-olive text-base sm:text-lg leading-relaxed"
@@ -26,9 +23,9 @@ import { Calendar, Briefcase } from 'lucide-astro';
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="card-lift rounded-3xl bg-sand p-7 border border-forest/8 space-y-3">
-        <Briefcase class="w-5 h-5 text-ochre" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="border-t border-forest/15 pt-6 space-y-3">
+        <Briefcase class="w-5 h-5 text-ochre-ink" />
         <h2
           class="font-serif text-2xl text-forest"
           data-es="Entrenamiento Ejecutivo"
@@ -44,9 +41,9 @@ import { Calendar, Briefcase } from 'lucide-astro';
           Vocabulario específico de tu rubro, negociación, redacción de correos formales y oratoria en inglés.
         </p>
       </div>
-      <div class="card-lift rounded-3xl bg-sand p-7 border border-forest/8 space-y-3">
+      <div class="border-t border-forest/15 pt-6 space-y-3">
         <span
-          class="text-xs font-semibold uppercase tracking-wider text-rose"
+          class="text-xs font-semibold uppercase tracking-wider text-rose-ink"
           data-es="Beneficio Corporativo"
           data-en="Corporate Benefit"
         >
@@ -69,13 +66,31 @@ import { Calendar, Briefcase } from 'lucide-astro';
       </div>
     </div>
 
-    <button
-      type="button"
-      onclick="openCalendly(event)"
-      class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-6 py-3.5 text-sm font-medium hover:bg-forest/90 transition-colors cursor-pointer"
-    >
-      <Calendar class="w-4 h-4 text-warm" />
-      <span data-es="Agendar reunión diagnóstica" data-en="Schedule diagnostic meeting">Agendar reunión diagnóstica</span>
-    </button>
+    <div class="rounded-2xl bg-forest text-cream p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <h2
+          class="font-serif text-2xl text-cream"
+          data-es="¿Armamos un plan a medida para tu equipo?"
+          data-en="Ready to build a tailored plan for your team?"
+        >
+          ¿Armamos un plan a medida para tu equipo?
+        </h2>
+        <p
+          class="text-sm text-cream/80"
+          data-es="Evaluamos nivel, objetivos y disponibilidad en una breve reunión inicial."
+          data-en="We assess level, goals, and availability in a brief initial meeting."
+        >
+          Evaluamos nivel, objetivos y disponibilidad en una breve reunión inicial.
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="openCalendly(event)"
+        class="inline-flex items-center gap-2 rounded-full bg-cream text-forest px-6 py-3.5 text-sm font-medium hover:bg-warm active:scale-[0.97] transition-[transform,background-color] duration-150 cursor-pointer shrink-0"
+      >
+        <Calendar class="w-4 h-4 text-forest" />
+        <span data-es="Agendar reunión diagnóstica" data-en="Schedule diagnostic meeting">Agendar reunión diagnóstica</span>
+      </button>
+    </div>
   </section>
 </BaseLayout>
