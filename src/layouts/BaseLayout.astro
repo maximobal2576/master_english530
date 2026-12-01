@@ -405,7 +405,9 @@ const schemaOrg = {
           if (label) {
             label.textContent = currentLang === 'en' ? 'Copied' : 'Copiado';
           }
-          btn.classList.add('!bg-forest', '!text-cream', '!border-forest');
+          btn.style.backgroundColor = '#23382E';
+          btn.style.color = '#FBF6F3';
+          btn.style.borderColor = '#23382E';
 
           if (btn.__copyTimer) clearTimeout(btn.__copyTimer);
           btn.__copyTimer = setTimeout(() => {
@@ -414,7 +416,9 @@ const schemaOrg = {
             if (label) {
               label.textContent = currentLang === 'en' ? 'Copy' : 'Copiar';
             }
-            btn.classList.remove('!bg-forest', '!text-cream', '!border-forest');
+            btn.style.backgroundColor = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
           }, 1800);
         });
 
