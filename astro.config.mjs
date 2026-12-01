@@ -8,7 +8,14 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'always',
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/cookies/') &&
+        !page.includes('/privacidad/') &&
+        !page.includes('/terminos/'),
+    }),
+  ],
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport',

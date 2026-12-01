@@ -1,20 +1,27 @@
 ---
 import { Instagram, MessageCircle, Mail, ArrowUpRight, Copy, Check } from 'lucide-astro';
+import { routeFor, t, type Lang, type PageKey } from '../lib/i18n';
 
-const footerLinks = [
-  { href: '/', es: 'Home', en: 'Home' },
-  { href: '/ingles/', es: 'Inglés (Adultos / Teens)', en: 'English (Adults / Teens)' },
-  { href: '/empresas/', es: 'Empresas (ESP)', en: 'Companies (ESP)' },
-  { href: '/espanol-extranjeros/', es: 'Español para Extranjeros', en: 'Spanish for Foreigners' },
-  { href: '/recursos/', es: 'Recursos y Diagnóstico', en: 'Resources & Assessment' },
-  { href: '/contacto/', es: 'Contacto', en: 'Contact' },
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+
+const footerLinks: Array<{ key: PageKey; es: string; en: string }> = [
+  { key: 'home', es: 'Home', en: 'Home' },
+  { key: 'ingles', es: 'Inglés (Adultos / Teens)', en: 'English (Adults / Teens)' },
+  { key: 'empresas', es: 'Empresas (ESP)', en: 'Companies (ESP)' },
+  { key: 'espanol', es: 'Español para Extranjeros', en: 'Spanish for Foreigners' },
+  { key: 'recursos', es: 'Recursos y Diagnóstico', en: 'Resources & Assessment' },
+  { key: 'contacto', es: 'Contacto', en: 'Contact' },
 ];
 ---
 
 <footer class="relative z-10 bg-sand/80 border-t border-forest/10 mt-14 sm:mt-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
     <div class="space-y-4">
-      <a href="/" class="inline-flex items-center gap-3">
+      <a href={routeFor('home', lang)} class="inline-flex items-center gap-3">
         <img
           src="/images/logo-masterenglish.jpg"
           alt="Logo MasterEnglish"
@@ -33,7 +40,11 @@ const footerLinks = [
         data-es="Lic. Natalia I. López Nieva · 20 años de experiencia formando hablantes seguros en inglés y español."
         data-en="B.A. Natalia I. López Nieva · 20 years of experience helping students speak English and Spanish with confidence."
       >
-        Lic. Natalia I. López Nieva · 20 años de experiencia formando hablantes seguros en inglés y español.
+        {t(
+          lang,
+          'Lic. Natalia I. López Nieva · 20 años de experiencia formando hablantes seguros en inglés y español.',
+          'B.A. Natalia I. López Nieva · 20 years of experience helping students speak English and Spanish with confidence.'
+        )}
       </p>
     </div>
 
@@ -43,18 +54,18 @@ const footerLinks = [
         data-es="Navegación"
         data-en="Navigation"
       >
-        Navegación
+        {t(lang, 'Navegación', 'Navigation')}
       </p>
       <ul class="grid grid-cols-1 gap-1.5 text-sm text-forest/90">
         {footerLinks.map((link) => (
           <li>
             <a
-              href={link.href}
+              href={routeFor(link.key, lang)}
               data-es={link.es}
               data-en={link.en}
               class="inline-block py-1 hover:text-rose-ink underline-offset-4 hover:underline transition-colors cursor-pointer"
             >
-              {link.es}
+              {t(lang, link.es, link.en)}
             </a>
           </li>
         ))}
@@ -67,7 +78,7 @@ const footerLinks = [
         data-es="Contacto directo"
         data-en="Direct contact"
       >
-        Contacto directo
+        {t(lang, 'Contacto directo', 'Direct contact')}
       </p>
       <div class="text-sm text-forest">
         <div class="flex items-center gap-1.5 border-b border-forest/10">
@@ -86,8 +97,8 @@ const footerLinks = [
           <button
             type="button"
             data-copy-text="387-5648591"
-            aria-label="Copiar teléfono"
-            title="Copiar teléfono"
+            aria-label={t(lang, 'Copiar teléfono', 'Copy phone number')}
+            title={t(lang, 'Copiar teléfono', 'Copy phone')}
             class="shrink-0 p-1.5 rounded-md border border-transparent text-olive hover:text-forest hover:bg-cream/80 transition-colors cursor-pointer"
           >
             <Copy data-copy-icon class="w-3.5 h-3.5" />
@@ -109,8 +120,8 @@ const footerLinks = [
           <button
             type="button"
             data-copy-text="masterenglish530@gmail.com"
-            aria-label="Copiar correo"
-            title="Copiar correo"
+            aria-label={t(lang, 'Copiar correo', 'Copy email')}
+            title={t(lang, 'Copiar correo', 'Copy email')}
             class="shrink-0 p-1.5 rounded-md border border-transparent text-olive hover:text-forest hover:bg-cream/80 transition-colors cursor-pointer"
           >
             <Copy data-copy-icon class="w-3.5 h-3.5" />
@@ -134,8 +145,8 @@ const footerLinks = [
           <button
             type="button"
             data-copy-text="@masterenglish530"
-            aria-label="Copiar usuario de Instagram"
-            title="Copiar usuario"
+            aria-label={t(lang, 'Copiar usuario de Instagram', 'Copy Instagram handle')}
+            title={t(lang, 'Copiar usuario', 'Copy handle')}
             class="shrink-0 p-1.5 rounded-md border border-transparent text-olive hover:text-forest hover:bg-cream/80 transition-colors cursor-pointer"
           >
             <Copy data-copy-icon class="w-3.5 h-3.5" />
@@ -151,15 +162,15 @@ const footerLinks = [
       <p>
         © {new Date().getFullYear()} MasterEnglish — Lic. Natalia I. López Nieva.
       </p>
-      <nav aria-label="Enlaces legales" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <nav aria-label={t(lang, 'Enlaces legales', 'Legal links')} class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
         <a href="/privacidad/" data-es="Política de Privacidad" data-en="Privacy Policy" class="hover:text-forest underline-offset-4 hover:underline">
-          Política de Privacidad
+          {t(lang, 'Política de Privacidad', 'Privacy Policy')}
         </a>
         <a href="/cookies/" data-es="Política de Cookies" data-en="Cookie Policy" class="hover:text-forest underline-offset-4 hover:underline">
-          Política de Cookies
+          {t(lang, 'Política de Cookies', 'Cookie Policy')}
         </a>
         <a href="/terminos/" data-es="Términos y Condiciones" data-en="Terms & Conditions" class="hover:text-forest underline-offset-4 hover:underline">
-          Términos y Condiciones
+          {t(lang, 'Términos y Condiciones', 'Terms & Conditions')}
         </a>
         <button
           type="button"
@@ -168,7 +179,7 @@ const footerLinks = [
           data-en="Cookie settings"
           class="hover:text-forest underline-offset-4 hover:underline cursor-pointer"
         >
-          Configurar cookies
+          {t(lang, 'Configurar cookies', 'Cookie settings')}
         </button>
       </nav>
     </div>

@@ -1,23 +1,30 @@
 ---
 import { Calendar, Menu, Languages } from 'lucide-astro';
+import { routeFor, t, type Lang, type PageKey } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
 
 const normalizePath = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, ''));
 const currentPath = normalizePath(Astro.url.pathname);
 
-const navLinks = [
-  { href: '/', es: 'Home', en: 'Home' },
-  { href: '/ingles/', es: 'Inglés (Adultos/Teens)', en: 'English (Adults/Teens)' },
-  { href: '/empresas/', es: 'Empresas', en: 'Companies' },
-  { href: '/espanol-extranjeros/', es: 'Español Extranjeros', en: 'Spanish for Foreigners' },
-  { href: '/recursos/', es: 'Recursos Digitales', en: 'Digital Resources' },
-  { href: '/contacto/', es: 'Contacto', en: 'Contact' },
+const navLinks: Array<{ key: PageKey; es: string; en: string }> = [
+  { key: 'home', es: 'Home', en: 'Home' },
+  { key: 'ingles', es: 'Inglés (Adultos/Teens)', en: 'English (Adults/Teens)' },
+  { key: 'empresas', es: 'Empresas', en: 'Companies' },
+  { key: 'espanol', es: 'Español Extranjeros', en: 'Spanish for Foreigners' },
+  { key: 'recursos', es: 'Recursos Digitales', en: 'Digital Resources' },
+  { key: 'contacto', es: 'Contacto', en: 'Contact' },
 ];
 ---
 
 <header style="view-transition-name: vt-header;" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10 shadow-[inset_0_-1px_0_rgba(35,56,46,0.06)]">
   <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
     <!-- Logo real MasterEnglish -->
-    <a href="/" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+    <a href={routeFor('home', lang)} class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
       <img
         src="/images/logo-masterenglish.jpg"
         alt="Logo MasterEnglish"
@@ -36,11 +43,15 @@ const navLinks = [
     <!-- Navegación Desktop -->
     <nav class="hidden xl:flex items-center gap-3.5 2xl:gap-6">
       {navLinks.map((link) => {
-        const normalizedLink = normalizePath(link.href);
-        const active = currentPath === normalizedLink || (normalizedLink !== '/' && currentPath.startsWith(normalizedLink + '/'));
+        const href = routeFor(link.key, lang);
+        const normalizedLink = normalizePath(href);
+        const isHome = link.key === 'home';
+        const active =
+          currentPath === normalizedLink ||
+          (!isHome && currentPath.startsWith(normalizedLink + '/'));
         return (
           <a
-            href={link.href}
+            href={href}
             data-es={link.es}
             data-en={link.en}
             class:list={[
@@ -48,7 +59,7 @@ const navLinks = [
               active ? 'text-rose-ink font-semibold nav-active-underline' : 'text-forest/80 hover:text-forest',
             ]}
           >
-            {link.es}
+            {t(lang, link.es, link.en)}
           </a>
         );
       })}
@@ -59,28 +70,28 @@ const navLinks = [
       <button
         type="button"
         data-lang-toggle
-        aria-label="Cambiar idioma"
-        title="Cambiar entre Español e Inglés"
+        aria-label={t(lang, 'Cambiar idioma', 'Switch language')}
+        title={t(lang, 'Cambiar entre Español e Inglés', 'Switch between Spanish and English')}
         class="inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-sand/80 hover:bg-sand px-3 py-1.5 text-xs font-semibold text-forest transition-colors cursor-pointer"
       >
         <Languages class="w-3.5 h-3.5 text-rose-ink" />
-        <span data-lang-label>ES</span>
+        <span data-lang-label>{lang === 'en' ? 'EN' : 'ES'}</span>
       </button>
 
       <button
         type="button"
         onclick="openCalendly(event)"
-        aria-label="Agendar clase gratis en Calendly"
+        aria-label={t(lang, 'Agendar clase gratis en Calendly', 'Book a free class on Calendly')}
         class="inline-flex items-center gap-2 rounded-full bg-forest text-cream pl-4 pr-2.5 py-1.5 text-sm font-medium hover:bg-forest/90 active:scale-[0.97] transition-[transform,background-color] duration-150 cursor-pointer shadow-xs"
       >
         <Calendar class="w-4 h-4 text-warm" />
-        <span data-es="Agendar clase" data-en="Book a class">Agendar clase</span>
+        <span data-es="Agendar clase" data-en="Book a class">{t(lang, 'Agendar clase', 'Book a class')}</span>
         <span
           class="rounded-full bg-warm text-forest px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider"
           data-es="Gratis"
           data-en="Free"
         >
-          Gratis
+          {t(lang, 'Gratis', 'Free')}
         </span>
       </button>
     </div>
@@ -90,17 +101,17 @@ const navLinks = [
       <button
         type="button"
         data-lang-toggle
-        aria-label="Cambiar idioma"
-        title="Cambiar entre Español e Inglés"
+        aria-label={t(lang, 'Cambiar idioma', 'Switch language')}
+        title={t(lang, 'Cambiar entre Español e Inglés', 'Switch between Spanish and English')}
         class="inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-sand/80 hover:bg-sand px-3 py-1.5 text-xs font-semibold text-forest transition-colors cursor-pointer"
       >
         <Languages class="w-3.5 h-3.5 text-rose-ink" />
-        <span data-lang-label>ES</span>
+        <span data-lang-label>{lang === 'en' ? 'EN' : 'ES'}</span>
       </button>
       <button
         id="mobile-menu-btn"
         type="button"
-        aria-label="Abrir menú"
+        aria-label={t(lang, 'Abrir menú', 'Open menu')}
         aria-expanded="false"
         class="p-2 rounded-lg text-forest hover:bg-sand transition-colors cursor-pointer"
       >
@@ -115,11 +126,15 @@ const navLinks = [
       <div class="border-t border-forest/10 px-4 py-4 space-y-4">
         <nav class="flex flex-col divide-y divide-forest/8">
           {navLinks.map((link) => {
-            const normalizedLink = normalizePath(link.href);
-            const active = currentPath === normalizedLink || (normalizedLink !== '/' && currentPath.startsWith(normalizedLink + '/'));
+            const href = routeFor(link.key, lang);
+            const normalizedLink = normalizePath(href);
+            const isHome = link.key === 'home';
+            const active =
+              currentPath === normalizedLink ||
+              (!isHome && currentPath.startsWith(normalizedLink + '/'));
             return (
               <a
-                href={link.href}
+                href={href}
                 class="py-3 px-2 rounded-lg transition-colors"
               >
                 <span
@@ -130,7 +145,7 @@ const navLinks = [
                     active ? 'text-rose-ink font-semibold nav-active-underline' : 'text-forest/90 hover:text-rose-ink',
                   ]}
                 >
-                  {link.es}
+                  {t(lang, link.es, link.en)}
                 </span>
               </a>
             );
@@ -139,17 +154,17 @@ const navLinks = [
         <button
           type="button"
           onclick="openCalendly(event)"
-          aria-label="Agendar clase gratis en Calendly"
+          aria-label={t(lang, 'Agendar clase gratis en Calendly', 'Book a free class on Calendly')}
           class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-forest text-cream px-5 py-3 text-sm font-medium hover:bg-forest/90 active:scale-[0.97] transition-[transform,background-color] duration-150 shadow-xs cursor-pointer"
         >
           <Calendar class="w-4 h-4 text-warm" />
-          <span data-es="Agendar clase" data-en="Book a class">Agendar clase</span>
+          <span data-es="Agendar clase" data-en="Book a class">{t(lang, 'Agendar clase', 'Book a class')}</span>
           <span
             class="rounded-full bg-warm text-forest px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider"
             data-es="Gratis"
             data-en="Free"
           >
-            Gratis
+            {t(lang, 'Gratis', 'Free')}
           </span>
         </button>
       </div>

@@ -3,50 +3,145 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { t, type Lang } from '../lib/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
+  lang?: Lang;
+  alternateEs?: string;
+  alternateEn?: string;
 }
 
 const {
-  title = 'MasterEnglish — Lic. Natalia I. López Nieva',
-  description = 'Instituto de inglés virtual con 20 años de experiencia. Clases privadas y grupales para adultos, teens, empresas y español para extranjeros.',
+  lang = 'es',
+  title = lang === 'en'
+    ? 'MasterEnglish — Master the most spoken language in the world'
+    : 'MasterEnglish — Domina el idioma más hablado del mundo',
+  description = lang === 'en'
+    ? 'Online and in-person English & Spanish lessons with B.A. Natalia I. López Nieva. 20 years of experience. Book your free trial class!'
+    : 'Instituto de inglés virtual y presencial en Salta, Argentina, con 20 años de experiencia. Clases privadas y grupales para adultos, teens, empresas y español para extranjeros.',
   image = '/images/destino-londres.jpg',
+  imageAlt = lang === 'en'
+    ? 'MasterEnglish — Personalized English and Spanish lessons'
+    : 'MasterEnglish — Clases personalizadas de inglés y español',
   noindex = false,
+  alternateEs,
+  alternateEn,
 } = Astro.props;
 
-const canonicalUrl = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).toString()
-  : Astro.url.href;
-const ogImageUrl = Astro.site
-  ? new URL(image, Astro.site).toString()
-  : new URL(image, Astro.url).toString();
-const gaId = import.meta.env.PUBLIC_GA_ID || 'G-6MGG251BEV';
 const siteUrl = Astro.site?.toString() || 'https://web.masterenglish530.workers.dev';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = new URL(image, siteUrl).toString();
+const gaId = import.meta.env.PUBLIC_GA_ID || 'G-6MGG251BEV';
+const bingVerification = import.meta.env.PUBLIC_BING_VERIFICATION || '';
+
 const schemaOrg = {
   '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  name: 'MasterEnglish',
-  url: siteUrl,
-  logo: new URL('/images/logo-masterenglish.jpg', siteUrl).toString(),
-  description,
-  email: 'masterenglish530@gmail.com',
-  telephone: '+5493875648591',
-  sameAs: ['https://instagram.com/masterenglish530'],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', siteUrl).toString(),
+      url: siteUrl,
+      name: 'MasterEnglish',
+      inLanguage: ['es', 'en'],
+    },
+    {
+      '@type': 'EducationalOrganization',
+      '@id': new URL('/#organization', siteUrl).toString(),
+      name: 'MasterEnglish',
+      url: siteUrl,
+      logo: new URL('/images/logo-masterenglish.jpg', siteUrl).toString(),
+      image: ogImageUrl,
+      description,
+      email: 'masterenglish530@gmail.com',
+      telephone: '+5493875648591',
+      founder: {
+        '@type': 'Person',
+        name: 'Lic. Natalia I. López Nieva',
+        jobTitle:
+          lang === 'en'
+            ? 'B.A. in English, Founder & Lead Teacher'
+            : 'Licenciada en Inglés, Fundadora y Docente',
+      },
+      knowsLanguage: ['es', 'en'],
+      areaServed: [
+        {
+          '@type': 'City',
+          name: 'Salta',
+          containedInPlace: {
+            '@type': 'AdministrativeArea',
+            name: 'Salta',
+            containedInPlace: {
+              '@type': 'Country',
+              name: 'Argentina',
+            },
+          },
+        },
+        {
+          '@type': 'Country',
+          name: 'Argentina',
+        },
+        {
+          '@type': 'Place',
+          name: 'Online Worldwide',
+        },
+      ],
+      sameAs: ['https://instagram.com/masterenglish530'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: lang === 'en' ? 'Language Courses' : 'Programas de Idiomas',
+        itemListElement: [
+          {
+            '@type': 'Course',
+            name: lang === 'en' ? 'English for Adults & Teens' : 'Inglés para Adultos y Teens',
+            description:
+              lang === 'en'
+                ? 'Personalized 60-minute English lessons from beginner level to Cambridge, IELTS & TOEFL exam preparation.'
+                : 'Clases de inglés de 60 minutos desde nivel inicial hasta preparación de exámenes Cambridge, IELTS y TOEFL.',
+          },
+          {
+            '@type': 'Course',
+            name: lang === 'en' ? 'Corporate English (ESP)' : 'Inglés Corporativo (ESP)',
+            description:
+              lang === 'en'
+                ? 'English for Specific Purposes for professionals and teams, with 10% group discount for 3+ students.'
+                : 'Inglés con fines específicos para profesionales y empresas, con 10% de descuento para grupos de 3 o más.',
+          },
+          {
+            '@type': 'Course',
+            name:
+              lang === 'en'
+                ? 'Spanish for English-Speaking Foreigners'
+                : 'Español para Extranjeros Anglosajones',
+            description:
+              lang === 'en'
+                ? 'Bilingual conversational Spanish classes for expats and travelers, online worldwide or in-person in Salta, Argentina.'
+                : 'Clases conversacionales de español con explicaciones en inglés, modalidad virtual o presencial en Salta, Argentina.',
+          },
+        ],
+      },
+    },
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang} data-page-lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="gdInrOgD5rSq9XHHzYuv7QiIbX9089Q8vXuID07cH0g" />
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
     <link rel="canonical" href={canonicalUrl} />
+    {alternateEs && <link rel="alternate" hreflang="es" href={new URL(alternateEs, siteUrl).toString()} />}
+    {alternateEn && <link rel="alternate" hreflang="en" href={new URL(alternateEn, siteUrl).toString()} />}
+    {alternateEs && <link rel="alternate" hreflang="x-default" href={new URL(alternateEs, siteUrl).toString()} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MasterEnglish" />
@@ -54,7 +149,9 @@ const schemaOrg = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:locale" content="es_AR" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_AR'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'es_AR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -87,11 +184,11 @@ const schemaOrg = {
     data-ga-id={gaId}
     class="min-h-screen flex flex-col bg-cream text-olive antialiased selection:bg-rose/20 selection:text-forest"
   >
-    <Navbar />
+    <Navbar lang={lang} />
     <main class="flex-1" style="view-transition-name: vt-main;">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
 
     <!-- Modal Bloqueante de Consentimiento de Cookies -->
     <div
@@ -108,10 +205,10 @@ const schemaOrg = {
       >
         <div class="space-y-2">
           <p class="text-[11px] font-semibold tracking-widest uppercase text-warm/90" data-es="Preferencias de privacidad" data-en="Privacy preferences">
-            Preferencias de privacidad
+            {t(lang, 'Preferencias de privacidad', 'Privacy preferences')}
           </p>
           <h2 id="cookie-modal-title" class="font-serif text-2xl text-cream leading-snug" data-es="Tu privacidad y cookies" data-en="Your privacy & cookies">
-            Tu privacidad y cookies
+            {t(lang, 'Tu privacidad y cookies', 'Your privacy & cookies')}
           </h2>
           <p
             id="cookie-modal-desc"
@@ -119,7 +216,11 @@ const schemaOrg = {
             data-es="Antes de continuar, elige cómo quieres navegar: usamos almacenamiento esencial para recordar tu idioma y, si aceptas todas, habilitamos el calendario de Calendly y analítica anónima de visitas."
             data-en="Before continuing, please choose your preference: we use essential storage to remember your language, and if you accept all, we enable the embedded Calendly widget and anonymous visit analytics."
           >
-            Antes de continuar, elige cómo quieres navegar: usamos almacenamiento esencial para recordar tu idioma y, si aceptas todas, habilitamos el calendario de Calendly y analítica anónima de visitas.
+            {t(
+              lang,
+              'Antes de continuar, elige cómo quieres navegar: usamos almacenamiento esencial para recordar tu idioma y, si aceptas todas, habilitamos el calendario de Calendly y analítica anónima de visitas.',
+              'Before continuing, please choose your preference: we use essential storage to remember your language, and if you accept all, we enable the embedded Calendly widget and anonymous visit analytics.'
+            )}
           </p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
@@ -130,7 +231,7 @@ const schemaOrg = {
             data-en="Accept all"
             class="flex-1 rounded-full bg-warm text-forest px-5 py-3 text-sm font-semibold hover:bg-cream transition-colors cursor-pointer"
           >
-            Aceptar todas
+            {t(lang, 'Aceptar todas', 'Accept all')}
           </button>
           <button
             type="button"
@@ -139,7 +240,7 @@ const schemaOrg = {
             data-en="Essential only"
             class="flex-1 rounded-full border border-cream/35 px-5 py-3 text-sm font-medium text-cream hover:bg-cream/10 transition-colors cursor-pointer"
           >
-            Solo esenciales
+            {t(lang, 'Solo esenciales', 'Essential only')}
           </button>
         </div>
         <div class="pt-1 text-center">
@@ -150,7 +251,7 @@ const schemaOrg = {
             data-en="View cookie policy"
             class="text-xs text-warm/90 underline underline-offset-4 hover:text-cream"
           >
-            Ver política de cookies
+            {t(lang, 'Ver política de cookies', 'View cookie policy')}
           </a>
         </div>
       </div>
@@ -255,7 +356,7 @@ const schemaOrg = {
         };
 
         // Pulsador único de idioma (ES <-> EN) resistente a múltiples clics rápidos
-        let currentLang = localStorage.getItem('me_lang') || 'es';
+        let currentLang = document.documentElement.getAttribute('data-page-lang') === 'en' ? 'en' : 'es';
         let langSwapTimer = null;
 
         function setTranslatedText(el, lang) {
@@ -263,11 +364,14 @@ const schemaOrg = {
           if (nextText !== null) el.textContent = nextText;
         }
 
-        function updateLangUI(lang, animate, labelsOverride) {
+        function updateLangUI(lang, animate, labelsOverride, persist) {
           currentLang = lang;
           document.documentElement.lang = lang;
           document.documentElement.setAttribute('data-lang', lang);
-          localStorage.setItem('me_lang', lang);
+          if (persist) {
+            localStorage.setItem('me_lang', lang);
+            localStorage.setItem('me_lang_explicit', '1');
+          }
           const langLabels = labelsOverride || document.querySelectorAll('[data-lang-label]');
           langLabels.forEach((lbl) => {
             lbl.textContent = lang === 'en' ? 'EN' : 'ES';
@@ -315,13 +419,22 @@ const schemaOrg = {
         }
 
         function initPageUI() {
-          const cookieBanner = document.getElementById('cookie-banner');
           const cookieAcceptBtn = document.getElementById('cookie-accept-btn');
           const cookieEssentialBtn = document.getElementById('cookie-essential-btn');
           const langToggleBtns = document.querySelectorAll('[data-lang-toggle]');
           const langLabels = document.querySelectorAll('[data-lang-label]');
 
-          updateLangUI(localStorage.getItem('me_lang') || 'es', false, langLabels);
+          const pageLang = document.documentElement.getAttribute('data-page-lang') === 'en' ? 'en' : 'es';
+          const explicitLang = localStorage.getItem('me_lang_explicit') === '1';
+          const savedLang = localStorage.getItem('me_lang');
+          const initialLang =
+            pageLang === 'en'
+              ? 'en'
+              : explicitLang && (savedLang === 'en' || savedLang === 'es')
+                ? savedLang
+                : pageLang;
+
+          updateLangUI(initialLang, false, langLabels, false);
 
           const savedConsent = localStorage.getItem('me_cookie_consent');
           const isPolicyPage =
@@ -351,7 +464,7 @@ const schemaOrg = {
               btn.dataset.bound = '1';
               btn.addEventListener('click', () => {
                 const nextLang = currentLang === 'es' ? 'en' : 'es';
-                updateLangUI(nextLang, true);
+                updateLangUI(nextLang, true, null, true);
               });
             }
           });

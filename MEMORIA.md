@@ -97,8 +97,14 @@ Extraída de las referencias visuales aprobadas (ver también `DESIGN.md` y `src
 - [x] **Test de nivel en persona:** Confirmado que la evaluación la hace Natalia en vivo en la primera clase gratuita (ya reflejado en `/recursos` y Home). *(Opcional: subir guías PDF descargables si Natalia tiene material).*
 - [ ] **Revisar plazo de cancelación en `/terminos`:** Confirmar con Natalia si mantiene el aviso previo de **24 horas** o prefiere otro plazo.
 
-### Publicación en Cloudflare (Go-Live)
+### Publicación en Cloudflare (Go-Live) y Buscadores (SEO)
 - [x] Alojamiento y SSL activo en **Cloudflare Workers** (`https://web.masterenglish530.workers.dev`).
-- [ ] *(Opcional)* Conectar dominio propio en Cloudflare (Custom Domain en Workers, actualizando `astro.config.mjs` / `SITE_URL` y el flujo de GA4 si cambia el dominio).
+- [x] **SEO Técnico y Bilingüe Indexable:**
+  - Meta verificación de Google Search Console (`google-site-verification`) en `src/layouts/BaseLayout.astro`.
+  - `robots.txt` dinámico (`src/pages/robots.txt.ts`) y `sitemap-index.xml` filtrado a rutas comerciales en `astro.config.mjs`.
+  - Rutas espejo estáticas en inglés (`/en/`, `/en/english/`, `/en/companies/`, `/en/spanish-for-foreigners/`, `/en/resources/`, `/en/contact/`) con etiquetas `hreflang` (`es`, `en`, `x-default`).
+  - JSON-LD (`WebSite` + `EducationalOrganization`) con fundadora, idiomas, catálogo de cursos y alcance geográfico (**Salta, Argentina** presencial + **Online Worldwide**).
+- [ ] **Altas externas en buscadores:** Verificar en Google Search Console y enviar `sitemap-index.xml`, importar a Bing Webmaster Tools, crear ficha en Google Business Profile (Salta + clases en línea) y enlazar la web en `@masterenglish530`.
+- [ ] *(Opcional a futuro)* Conectar dominio propio en Cloudflare (Custom Domain en Workers): actualizar `SITE_URL` / `astro.config.mjs`, configurar redirección `301` desde `workers.dev`, usar *"Cambio de dirección"* en Google Search Console y actualizar la URL en Google Maps e Instagram.
 - [x] Despliegue automático en Cloudflare Workers conectado por `git push` a `main` (`npm run build` + `npx wrangler deploy`).
 - [ ] Verificar en producción: velocidad, vistas en celular/PC, apertura de Calendly, Gmail, WhatsApp, Instagram, banner de cookies y eventos en tiempo real de GA4 (`G-6MGG251BEV`).

@@ -1,0 +1,25 @@
+---
+import InglesPage from '../../components/pages/InglesPage.astro';
+import EmpresasPage from '../../components/pages/EmpresasPage.astro';
+import EspanolPage from '../../components/pages/EspanolPage.astro';
+import RecursosPage from '../../components/pages/RecursosPage.astro';
+import ContactoPage from '../../components/pages/ContactoPage.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'english' } },
+    { params: { slug: 'companies' } },
+    { params: { slug: 'spanish-for-foreigners' } },
+    { params: { slug: 'resources' } },
+    { params: { slug: 'contact' } },
+  ];
+}
+
+const { slug } = Astro.params;
+---
+
+{slug === 'english' && <InglesPage lang="en" />}
+{slug === 'companies' && <EmpresasPage lang="en" />}
+{slug === 'spanish-for-foreigners' && <EspanolPage lang="en" />}
+{slug === 'resources' && <RecursosPage lang="en" />}
+{slug === 'contact' && <ContactoPage lang="en" />}

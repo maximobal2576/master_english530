@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight, CheckCircle2, Copy, Check } from 'lucide-astro';
+import { ROUTES, t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  alternateEs={ROUTES.contacto.es}
+  alternateEn={ROUTES.contacto.en}
+  title={t(lang, 'Contacto — MasterEnglish', 'Contact — MasterEnglish')}
+  description={t(
+    lang,
+    'Agenda tu entrevista inicial y primera clase gratuita en Calendly, o comunícate por WhatsApp y correo con MasterEnglish (virtual mundial o presencial en Salta, Argentina).',
+    'Book your initial interview and free trial class on Calendly, or reach MasterEnglish via WhatsApp and email (online worldwide or in-person in Salta, Argentina).'
+  )}
+>
+  <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-6xl mx-auto space-y-10">
+    <div class="space-y-4 max-w-2xl">
+      <p
+        class="text-xs font-semibold tracking-widest uppercase text-rose-ink"
+        data-es="Contacto"
+        data-en="Contact"
+      >
+        {t(lang, 'Contacto', 'Contact')}
+      </p>
+      <h1 class="font-serif text-3xl sm:text-5xl text-forest">
+        <span data-es="Hablemos de tus" data-en="Let's talk about your">
+          {t(lang, 'Hablemos de tus', "Let's talk about your")}
+        </span>{' '}
+        <span class="italic text-rose-ink" data-es="objetivos" data-en="goals">
+          {t(lang, 'objetivos', 'goals')}
+        </span>
+      </h1>
+      <p
+        class="text-olive text-base sm:text-lg"
+        data-es="Agenda tu entrevista inicial y primera clase gratuita directamente en Calendly, o escríbeme por WhatsApp o correo."
+        data-en="Book your initial interview and free trial class directly on Calendly, or message me via WhatsApp or email."
+      >
+        {t(
+          lang,
+          'Agenda tu entrevista inicial y primera clase gratuita directamente en Calendly, o escríbeme por WhatsApp o correo.',
+          'Book your initial interview and free trial class directly on Calendly, or message me via WhatsApp or email.'
+        )}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="card-lift rounded-3xl bg-forest text-cream p-7 sm:p-8 space-y-6 flex flex-col justify-between">
+        <div class="space-y-4">
+          <h2
+            class="font-serif text-2xl text-cream"
+            data-es="Reserva tu horario"
+            data-en="Book your slot"
+          >
+            {t(lang, 'Reserva tu horario', 'Book your slot')}
+          </h2>
+          <p
+            class="text-sm text-cream/85 leading-relaxed"
+            data-es="Elige el día y horario que mejor te quede para tu entrevista inicial y clase de prueba gratuita."
+            data-en="Choose the day and time that works best for your initial interview and free trial class."
+          >
+            {t(
+              lang,
+              'Elige el día y horario que mejor te quede para tu entrevista inicial y clase de prueba gratuita.',
+              'Choose the day and time that works best for your initial interview and free trial class.'
+            )}
+          </p>
+          <ul class="space-y-2.5 text-sm text-cream/90 pt-1 border-t border-cream/15">
+            <li class="flex items-start gap-2.5 pt-2">
+              <CheckCircle2 class="w-4 h-4 text-rose-soft shrink-0 mt-0.5" />
+              <span data-es="Incluye evaluación de nivel en vivo con Natalia" data-en="Includes live level assessment with Natalia">
+                {t(lang, 'Incluye evaluación de nivel en vivo con Natalia', 'Includes live level assessment with Natalia')}
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-rose-soft shrink-0 mt-0.5" />
+              <span data-es="Modalidad virtual (todo el mundo) o presencial (Salta, Argentina) · 100% sin cargo" data-en="Online (worldwide) or in-person (Salta, Argentina) · 100% free of charge">
+                {t(
+                  lang,
+                  'Modalidad virtual (todo el mundo) o presencial (Salta, Argentina) · 100% sin cargo',
+                  'Online (worldwide) or in-person (Salta, Argentina) · 100% free of charge'
+                )}
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-rose-soft shrink-0 mt-0.5" />
+              <span data-es="Definimos el programa y material ideal para ti" data-en="We choose the right program and materials for you">
+                {t(lang, 'Definimos el programa y material ideal para ti', 'We choose the right program and materials for you')}
+              </span>
+            </li>
+          </ul>
+        </div>
+        <button
+          type="button"
+          onclick="openCalendly(event)"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-cream text-forest px-6 py-3 text-sm font-semibold hover:bg-warm transition-colors cursor-pointer"
+        >
+          <Calendar class="w-4 h-4 text-rose-ink" />
+          <span data-es="Abrir Calendly" data-en="Open Calendly">{t(lang, 'Abrir Calendly', 'Open Calendly')}</span>
+        </button>
+      </div>
+
+      <div class="card-lift rounded-3xl bg-sand p-6 sm:p-8 border border-forest/8 space-y-4">
+        <h2
+          class="font-serif text-2xl text-forest"
+          data-es="Canales directos"
+          data-en="Direct channels"
+        >
+          {t(lang, 'Canales directos', 'Direct channels')}
+        </h2>
+        <div class="space-y-3 text-sm text-forest">
+          <div class="flex items-stretch gap-2 rounded-2xl bg-cream border border-forest/12 p-1.5 shadow-2xs hover:border-rose/60 transition-colors">
+            <a
+              href="https://wa.me/5493875648591"
+              target="_blank"
+              rel="noopener"
+              class="group flex-1 min-w-0 flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 hover:bg-sand/40 transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <MessageCircle class="w-5 h-5 text-rose-ink shrink-0" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider text-olive">WhatsApp</span>
+                  <strong class="text-forest">387-5648591</strong>
+                </span>
+              </span>
+              <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            </a>
+            <button
+              type="button"
+              data-copy-text="387-5648591"
+              aria-label={t(lang, 'Copiar número de teléfono', 'Copy phone number')}
+              title={t(lang, 'Copiar teléfono', 'Copy phone')}
+              class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-forest/12 bg-sand/55 hover:bg-sand px-2.5 sm:px-3 py-2 text-xs font-medium text-forest transition-colors cursor-pointer"
+            >
+              <Copy data-copy-icon class="w-3.5 h-3.5 text-olive" />
+              <Check data-copied-icon class="w-3.5 h-3.5 hidden" />
+              <span class="hidden sm:inline" data-copy-label data-es="Copiar" data-en="Copy">{t(lang, 'Copiar', 'Copy')}</span>
+            </button>
+          </div>
+
+          <div class="flex items-stretch gap-2 rounded-2xl bg-cream border border-forest/12 p-1.5 shadow-2xs hover:border-rose/60 transition-colors">
+            <a
+              href="mailto:masterenglish530@gmail.com?subject=Consulta%20clases%20MasterEnglish"
+              class="group flex-1 min-w-0 flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 hover:bg-sand/40 transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <Mail class="w-4 h-4 sm:w-5 sm:h-5 text-ochre shrink-0" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider text-olive" data-es="Correo electrónico" data-en="Email">
+                    {t(lang, 'Correo electrónico', 'Email')}
+                  </span>
+                  <strong class="text-forest block text-[11.5px] sm:text-sm whitespace-nowrap">masterenglish530@gmail.com</strong>
+                </span>
+              </span>
+              <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            </a>
+            <button
+              type="button"
+              data-copy-text="masterenglish530@gmail.com"
+              aria-label={t(lang, 'Copiar correo electrónico', 'Copy email address')}
+              title={t(lang, 'Copiar correo', 'Copy email')}
+              class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-forest/12 bg-sand/55 hover:bg-sand px-2.5 sm:px-3 py-2 text-xs font-medium text-forest transition-colors cursor-pointer"
+            >
+              <Copy data-copy-icon class="w-3.5 h-3.5 text-olive" />
+              <Check data-copied-icon class="w-3.5 h-3.5 hidden" />
+              <span class="hidden sm:inline" data-copy-label data-es="Copiar" data-en="Copy">{t(lang, 'Copiar', 'Copy')}</span>
+            </button>
+          </div>
+
+          <div class="flex items-stretch gap-2 rounded-2xl bg-cream border border-forest/12 p-1.5 shadow-2xs hover:border-rose/60 transition-colors">
+            <a
+              href="https://instagram.com/masterenglish530"
+              target="_blank"
+              rel="noopener"
+              class="group flex-1 min-w-0 flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 hover:bg-sand/40 transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <Instagram class="w-5 h-5 text-rose-ink shrink-0" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider text-olive">Instagram</span>
+                  <strong class="text-forest">@masterenglish530</strong>
+                </span>
+              </span>
+              <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            </a>
+            <button
+              type="button"
+              data-copy-text="@masterenglish530"
+              aria-label={t(lang, 'Copiar usuario de Instagram', 'Copy Instagram handle')}
+              title={t(lang, 'Copiar usuario', 'Copy handle')}
+              class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-forest/12 bg-sand/55 hover:bg-sand px-2.5 sm:px-3 py-2 text-xs font-medium text-forest transition-colors cursor-pointer"
+            >
+              <Copy data-copy-icon class="w-3.5 h-3.5 text-olive" />
+              <Check data-copied-icon class="w-3.5 h-3.5 hidden" />
+              <span class="hidden sm:inline" data-copy-label data-es="Copiar" data-en="Copy">{t(lang, 'Copiar', 'Copy')}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

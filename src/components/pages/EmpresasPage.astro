@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Calendar, Briefcase } from 'lucide-astro';
+import { ROUTES, t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  alternateEs={ROUTES.empresas.es}
+  alternateEn={ROUTES.empresas.en}
+  title={t(
+    lang,
+    'Empresas (ESP) — MasterEnglish',
+    'Corporate English (ESP) — MasterEnglish'
+  )}
+  description={t(
+    lang,
+    'Inglés corporativo y con fines específicos (ESP) para empresas y equipos, online o presencial en Salta. Entrenamiento ejecutivo a medida con 20 años de experiencia.',
+    'Corporate English and English for Specific Purposes (ESP) for teams and executives, online worldwide. Tailored training with 20 years of teaching experience.'
+  )}
+>
+  <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-6xl mx-auto space-y-12">
+    <div class="space-y-4 max-w-2xl">
+      <h1
+        class="font-serif text-3xl sm:text-5xl text-forest min-w-0 break-words"
+        data-es="Inglés con fines específicos para tu equipo"
+        data-en="English for specific purposes for your team"
+      >
+        {t(lang, 'Inglés con fines específicos para tu equipo', 'English for specific purposes for your team')}
+      </h1>
+      <p
+        class="text-olive text-base sm:text-lg leading-relaxed"
+        data-es="Programas diseñados para profesionales y equipos de trabajo que necesitan comunicarse con soltura en reuniones, presentaciones y entornos internacionales."
+        data-en="Programs designed for professionals and teams who need to communicate confidently in meetings, presentations, and international environments."
+      >
+        {t(
+          lang,
+          'Programas diseñados para profesionales y equipos de trabajo que necesitan comunicarse con soltura en reuniones, presentaciones y entornos internacionales.',
+          'Programs designed for professionals and teams who need to communicate confidently in meetings, presentations, and international environments.'
+        )}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="border-t border-forest/15 pt-6 space-y-3">
+        <Briefcase class="w-5 h-5 text-ochre-ink" />
+        <h2
+          class="font-serif text-2xl text-forest"
+          data-es="Entrenamiento Ejecutivo"
+          data-en="Executive Training"
+        >
+          {t(lang, 'Entrenamiento Ejecutivo', 'Executive Training')}
+        </h2>
+        <p
+          class="text-sm text-olive leading-relaxed"
+          data-es="Vocabulario específico de tu rubro, negociación, redacción de correos formales y oratoria en inglés."
+          data-en="Industry-specific vocabulary, negotiation skills, formal email writing, and public speaking in English."
+        >
+          {t(
+            lang,
+            'Vocabulario específico de tu rubro, negociación, redacción de correos formales y oratoria en inglés.',
+            'Industry-specific vocabulary, negotiation skills, formal email writing, and public speaking in English.'
+          )}
+        </p>
+      </div>
+      <div class="border-t border-forest/15 pt-6 space-y-3">
+        <span
+          class="text-xs font-semibold uppercase tracking-wider text-rose-ink"
+          data-es="Beneficio Corporativo"
+          data-en="Corporate Benefit"
+        >
+          {t(lang, 'Beneficio Corporativo', 'Corporate Benefit')}
+        </span>
+        <h2
+          class="font-serif text-2xl text-forest"
+          data-es="Grupos de 3 o más"
+          data-en="Groups of 3 or more"
+        >
+          {t(lang, 'Grupos de 3 o más', 'Groups of 3 or more')}
+        </h2>
+        <p
+          class="text-sm text-olive leading-relaxed"
+          data-es="10% de descuento para equipos de 3 o más integrantes, con horarios flexibles y material seleccionado tras diagnóstico inicial."
+          data-en="10% discount for teams of 3 or more members, with flexible schedules and tailored materials after an initial assessment."
+        >
+          {t(
+            lang,
+            '10% de descuento para equipos de 3 o más integrantes, con horarios flexibles y material seleccionado tras diagnóstico inicial.',
+            '10% discount for teams of 3 or more members, with flexible schedules and tailored materials after an initial assessment.'
+          )}
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-forest text-cream p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <h2
+          class="font-serif text-2xl text-cream"
+          data-es="¿Armamos un plan a medida para tu equipo?"
+          data-en="Ready to build a tailored plan for your team?"
+        >
+          {t(lang, '¿Armamos un plan a medida para tu equipo?', 'Ready to build a tailored plan for your team?')}
+        </h2>
+        <p
+          class="text-sm text-cream/80"
+          data-es="Evaluamos nivel, objetivos y disponibilidad en una breve reunión inicial."
+          data-en="We assess level, goals, and availability in a brief initial meeting."
+        >
+          {t(
+            lang,
+            'Evaluamos nivel, objetivos y disponibilidad en una breve reunión inicial.',
+            'We assess level, goals, and availability in a brief initial meeting.'
+          )}
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="openCalendly(event)"
+        class="inline-flex items-center gap-2 rounded-full bg-cream text-forest px-6 py-3.5 text-sm font-medium hover:bg-warm active:scale-[0.97] transition-[transform,background-color] duration-150 cursor-pointer shrink-0"
+      >
+        <Calendar class="w-4 h-4 text-forest" />
+        <span data-es="Agendar reunión diagnóstica" data-en="Schedule diagnostic meeting">
+          {t(lang, 'Agendar reunión diagnóstica', 'Schedule diagnostic meeting')}
+        </span>
+      </button>
+    </div>
+  </section>
+</BaseLayout>

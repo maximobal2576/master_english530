@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Calendar, CheckCircle2 } from 'lucide-astro';
+import { ROUTES, t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  alternateEs={ROUTES.ingles.es}
+  alternateEn={ROUTES.ingles.en}
+  title={t(
+    lang,
+    'Inglés (Adultos y Teens) — MasterEnglish',
+    'English Lessons (Adults & Teens) — MasterEnglish'
+  )}
+  description={t(
+    lang,
+    'Cursos de inglés online y presenciales en Salta, Argentina, con la Lic. Natalia I. López Nieva. Desde nivel inicial hasta exámenes Cambridge, IELTS y TOEFL.',
+    'Personalized online and in-person English lessons with B.A. Natalia I. López Nieva. From beginner level to Cambridge, IELTS & TOEFL international exams.'
+  )}
+>
+  <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-6xl mx-auto space-y-12">
+    <div class="space-y-4 max-w-2xl">
+      <h1
+        class="font-serif text-3xl sm:text-5xl text-forest min-w-0 break-words"
+        data-es="Aprende inglés a tu ritmo, sin presiones"
+        data-en="Learn English at your own pace, stress-free"
+      >
+        {t(lang, 'Aprende inglés a tu ritmo, sin presiones', 'Learn English at your own pace, stress-free')}
+      </h1>
+      <p
+        class="text-olive text-base sm:text-lg leading-relaxed"
+        data-es="Desde nivel inicial hasta preparación de exámenes internacionales. Clases de 1 hora reloj, individuales o en grupos reducidos."
+        data-en="From beginner level to international exam preparation. Full 60-minute lessons, private or in small groups."
+      >
+        {t(
+          lang,
+          'Desde nivel inicial hasta preparación de exámenes internacionales. Clases de 1 hora reloj, individuales o en grupos reducidos.',
+          'From beginner level to international exam preparation. Full 60-minute lessons, private or in small groups.'
+        )}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="border-t border-forest/15 pt-6 space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-ochre-ink" data-es="Nivel Inicial" data-en="Beginner Level">
+          {t(lang, 'Nivel Inicial', 'Beginner Level')}
+        </span>
+        <h2 class="font-serif text-2xl text-forest" data-es="Adultos desde 0" data-en="Adults from Scratch">
+          {t(lang, 'Adultos desde 0', 'Adults from Scratch')}
+        </h2>
+        <p
+          class="text-sm text-olive leading-relaxed"
+          data-es="Ideal si nunca estudiaste o querés retomar desde las bases con seguridad y práctica oral desde la primera clase."
+          data-en="Ideal if you are starting from zero or want to rebuild strong foundations with speaking practice from day one."
+        >
+          {t(
+            lang,
+            'Ideal si nunca estudiaste o querés retomar desde las bases con seguridad y práctica oral desde la primera clase.',
+            'Ideal if you are starting from zero or want to rebuild strong foundations with speaking practice from day one.'
+          )}
+        </p>
+      </div>
+
+      <div class="border-t border-forest/15 pt-6 space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-rose-ink" data-es="Conversación" data-en="Speaking & Fluency">
+          {t(lang, 'Conversación', 'Speaking & Fluency')}
+        </span>
+        <h2 class="font-serif text-2xl text-forest" data-es="Teens & Jóvenes" data-en="Teens & Young Adults">
+          {t(lang, 'Teens & Jóvenes', 'Teens & Young Adults')}
+        </h2>
+        <p
+          class="text-sm text-olive leading-relaxed"
+          data-es="Apoyo escolar, fluidez comunicativa y preparación sólida para el futuro académico."
+          data-en="School support, communicative fluency, and solid preparation for academic goals."
+        >
+          {t(
+            lang,
+            'Apoyo escolar, fluidez comunicativa y preparación sólida para el futuro académico.',
+            'School support, communicative fluency, and solid preparation for academic goals.'
+          )}
+        </p>
+      </div>
+
+      <div class="border-t border-forest/15 pt-6 space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-ochre-ink" data-es="Certificaciones" data-en="Certifications">
+          {t(lang, 'Certificaciones', 'Certifications')}
+        </span>
+        <h2 class="font-serif text-2xl text-forest" data-es="Exámenes Internacionales" data-en="International Exams">
+          {t(lang, 'Exámenes Internacionales', 'International Exams')}
+        </h2>
+        <p
+          class="text-sm text-olive leading-relaxed"
+          data-es="Simulacros guiados y seguimiento personalizado para rendir Cambridge, IELTS o TOEFL con confianza."
+          data-en="Guided mock tests and personalized feedback to pass Cambridge, IELTS, or TOEFL with confidence."
+        >
+          {t(
+            lang,
+            'Simulacros guiados y seguimiento personalizado para rendir Cambridge, IELTS o TOEFL con confianza.',
+            'Guided mock tests and personalized feedback to pass Cambridge, IELTS, or TOEFL with confidence.'
+          )}
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-warm/60 border border-ochre/25 p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <h3
+          class="font-serif text-2xl text-forest"
+          data-es="¿Empezamos con tu clase de prueba gratis?"
+          data-en="Ready to start with your free trial class?"
+        >
+          {t(lang, '¿Empezamos con tu clase de prueba gratis?', 'Ready to start with your free trial class?')}
+        </h3>
+        <div class="flex flex-wrap gap-4 text-sm text-olive">
+          <span class="inline-flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-rose-ink" /> $30.000 ARS / USD 30</span>
+          <span class="inline-flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-rose-ink" /> <span data-es="10% OFF grupos de 3+" data-en="10% OFF groups of 3+">{t(lang, '10% OFF grupos de 3+', '10% OFF groups of 3+')}</span></span>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="openCalendly(event)"
+        class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-6 py-3 text-sm font-medium hover:bg-forest/90 active:scale-[0.97] transition-[transform,background-color] duration-150 cursor-pointer shrink-0"
+      >
+        <Calendar class="w-4 h-4 text-warm" />
+        <span data-es="Reservar en Calendly" data-en="Book on Calendly">{t(lang, 'Reservar en Calendly', 'Book on Calendly')}</span>
+      </button>
+    </div>
+  </section>
+</BaseLayout>
