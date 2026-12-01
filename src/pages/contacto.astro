@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight, CheckCircle2 } from 'lucide-astro';
+import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight, CheckCircle2, Copy, Check } from 'lucide-astro';
 ---
 
 <BaseLayout
@@ -80,53 +80,90 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight, CheckCircle2 } 
           Canales directos
         </h2>
         <div class="space-y-3 text-sm text-forest">
-          <a
-            href="https://wa.me/5493875648591"
-            target="_blank"
-            rel="noopener"
-            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-3.5 sm:px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
-          >
-            <span class="flex items-center gap-3 min-w-0">
-              <MessageCircle class="w-5 h-5 text-rose-ink shrink-0" />
-              <span class="min-w-0">
-                <span class="block text-[11px] uppercase tracking-wider text-olive">WhatsApp</span>
-                <strong class="text-forest">387-5648591</strong>
+          <div class="flex items-stretch gap-2 rounded-2xl bg-cream border border-forest/12 p-1.5 shadow-2xs hover:border-rose/60 transition-colors">
+            <a
+              href="https://wa.me/5493875648591"
+              target="_blank"
+              rel="noopener"
+              class="group flex-1 min-w-0 flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 hover:bg-sand/40 transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <MessageCircle class="w-5 h-5 text-rose-ink shrink-0" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider text-olive">WhatsApp</span>
+                  <strong class="text-forest">387-5648591</strong>
+                </span>
               </span>
-            </span>
-            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
-          </a>
+              <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            </a>
+            <button
+              type="button"
+              data-copy-text="387-5648591"
+              aria-label="Copiar número de teléfono"
+              title="Copiar teléfono"
+              class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-forest/12 bg-sand/55 hover:bg-sand px-2.5 sm:px-3 py-2 text-xs font-medium text-forest transition-colors cursor-pointer"
+            >
+              <Copy data-copy-icon class="w-3.5 h-3.5 text-olive" />
+              <Check data-copied-icon class="w-3.5 h-3.5 hidden" />
+              <span class="hidden sm:inline" data-copy-label data-es="Copiar" data-en="Copy">Copiar</span>
+            </button>
+          </div>
 
-          <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=masterenglish530@gmail.com&su=Consulta%20clases%20MasterEnglish"
-            target="_blank"
-            rel="noopener"
-            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-3.5 sm:px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
-          >
-            <span class="flex items-center gap-3 min-w-0">
-              <Mail class="w-5 h-5 text-ochre shrink-0" />
-              <span class="min-w-0">
-                <span class="block text-[11px] uppercase tracking-wider text-olive" data-es="Correo electrónico" data-en="Email">Correo electrónico</span>
-                <strong class="text-forest block text-[13px] sm:text-sm break-all sm:break-normal">masterenglish530@gmail.com</strong>
+          <div class="flex items-stretch gap-2 rounded-2xl bg-cream border border-forest/12 p-1.5 shadow-2xs hover:border-rose/60 transition-colors">
+            <a
+              href="mailto:masterenglish530@gmail.com?subject=Consulta%20clases%20MasterEnglish"
+              class="group flex-1 min-w-0 flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 hover:bg-sand/40 transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <Mail class="w-5 h-5 text-ochre shrink-0" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider text-olive" data-es="Correo electrónico" data-en="Email">Correo electrónico</span>
+                  <strong class="text-forest block text-[12.5px] sm:text-sm break-all sm:break-normal">masterenglish530@gmail.com</strong>
+                </span>
               </span>
-            </span>
-            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
-          </a>
+              <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            </a>
+            <button
+              type="button"
+              data-copy-text="masterenglish530@gmail.com"
+              aria-label="Copiar correo electrónico"
+              title="Copiar correo"
+              class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-forest/12 bg-sand/55 hover:bg-sand px-2.5 sm:px-3 py-2 text-xs font-medium text-forest transition-colors cursor-pointer"
+            >
+              <Copy data-copy-icon class="w-3.5 h-3.5 text-olive" />
+              <Check data-copied-icon class="w-3.5 h-3.5 hidden" />
+              <span class="hidden sm:inline" data-copy-label data-es="Copiar" data-en="Copy">Copiar</span>
+            </button>
+          </div>
 
-          <a
-            href="https://instagram.com/masterenglish530"
-            target="_blank"
-            rel="noopener"
-            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-3.5 sm:px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
-          >
-            <span class="flex items-center gap-3 min-w-0">
-              <Instagram class="w-5 h-5 text-rose-ink shrink-0" />
-              <span class="min-w-0">
-                <span class="block text-[11px] uppercase tracking-wider text-olive">Instagram</span>
-                <strong class="text-forest">@masterenglish530</strong>
+          <div class="flex items-stretch gap-2 rounded-2xl bg-cream border border-forest/12 p-1.5 shadow-2xs hover:border-rose/60 transition-colors">
+            <a
+              href="https://instagram.com/masterenglish530"
+              target="_blank"
+              rel="noopener"
+              class="group flex-1 min-w-0 flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 hover:bg-sand/40 transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <Instagram class="w-5 h-5 text-rose-ink shrink-0" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider text-olive">Instagram</span>
+                  <strong class="text-forest">@masterenglish530</strong>
+                </span>
               </span>
-            </span>
-            <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
-          </a>
+              <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            </a>
+            <button
+              type="button"
+              data-copy-text="@masterenglish530"
+              aria-label="Copiar usuario de Instagram"
+              title="Copiar usuario"
+              class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-forest/12 bg-sand/55 hover:bg-sand px-2.5 sm:px-3 py-2 text-xs font-medium text-forest transition-colors cursor-pointer"
+            >
+              <Copy data-copy-icon class="w-3.5 h-3.5 text-olive" />
+              <Check data-copied-icon class="w-3.5 h-3.5 hidden" />
+              <span class="hidden sm:inline" data-copy-label data-es="Copiar" data-en="Copy">Copiar</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

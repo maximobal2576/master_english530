@@ -358,6 +358,66 @@ const schemaOrg = {
         }
 
         initPageUI();
+
+        // Botones para copiar teléfono, correo o usuario al portapapeles
+        document.addEventListener('click', async (event) => {
+          const target = event.target;
+          const btn = target && typeof target.closest === 'function' ? target.closest('[data-copy-text]') : null;
+          if (!btn) return;
+
+          const text = btn.getAttribute('data-copy-text') || '';
+          if (!text) return;
+
+          let copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            }
+          } catch {
+            copied = false;
+          }
+
+          if (!copied) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              copied = document.execCommand('copy');
+            } catch {
+              copied = false;
+            }
+            ta.remove();
+          }
+
+          if (!copied) return;
+
+          const copyIcon = btn.querySelector('[data-copy-icon]');
+          const checkIcon = btn.querySelector('[data-copied-icon]');
+          const label = btn.querySelector('[data-copy-label]');
+
+          if (copyIcon) copyIcon.classList.add('hidden');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+          if (label) {
+            label.textContent = currentLang === 'en' ? 'Copied' : 'Copiado';
+          }
+          btn.classList.add('!bg-forest', '!text-cream', '!border-forest');
+
+          if (btn.__copyTimer) clearTimeout(btn.__copyTimer);
+          btn.__copyTimer = setTimeout(() => {
+            if (copyIcon) copyIcon.classList.remove('hidden');
+            if (checkIcon) checkIcon.classList.add('hidden');
+            if (label) {
+              label.textContent = currentLang === 'en' ? 'Copy' : 'Copiar';
+            }
+            btn.classList.remove('!bg-forest', '!text-cream', '!border-forest');
+          }, 1800);
+        });
+
         document.addEventListener('astro:before-preparation', (event) => {
           const isBack = event.navigationType === 'traverse' || event.direction === 'back';
           const src = event.sourceElement;
