@@ -93,57 +93,65 @@ const schemaOrg = {
     </main>
     <Footer />
 
-    <!-- Banner de Consentimiento de Cookies -->
+    <!-- Modal Bloqueante de Consentimiento de Cookies -->
     <div
       id="cookie-banner"
       role="dialog"
-      aria-label="Aviso de cookies"
-      style={!Astro.url.pathname.startsWith('/cookies') ? 'view-transition-name: vt-box-cookies;' : undefined}
-      class="hidden fixed bottom-0 inset-x-0 z-50 bg-forest/95 backdrop-blur-md text-cream border-t border-cream/15 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+      aria-modal="true"
+      aria-labelledby="cookie-modal-title"
+      aria-describedby="cookie-modal-desc"
+      class="hidden fixed inset-0 z-50 bg-forest/55 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overscroll-contain"
     >
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="space-y-0.5 min-w-0">
-          <p class="font-serif text-sm sm:text-base text-warm leading-snug" data-es="Tu privacidad y cookies" data-en="Your privacy & cookies">
-            Tu privacidad y cookies
+      <div
+        style={!Astro.url.pathname.startsWith('/cookies') ? 'view-transition-name: vt-box-cookies;' : undefined}
+        class="w-full max-w-md rounded-3xl bg-forest text-cream border border-cream/20 shadow-2xl p-6 sm:p-8 space-y-5"
+      >
+        <div class="space-y-2">
+          <p class="text-[11px] font-semibold tracking-widest uppercase text-warm/90" data-es="Preferencias de privacidad" data-en="Privacy preferences">
+            Preferencias de privacidad
           </p>
+          <h2 id="cookie-modal-title" class="font-serif text-2xl text-cream leading-snug" data-es="Tu privacidad y cookies" data-en="Your privacy & cookies">
+            Tu privacidad y cookies
+          </h2>
           <p
-            class="text-xs text-cream/85 leading-relaxed"
-            data-es="Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly y analítica anónima de visitas."
-            data-en="We use essential storage to remember your language. If you accept, we enable the embedded Calendly booking widget and anonymous visit analytics."
+            id="cookie-modal-desc"
+            class="text-sm text-cream/85 leading-relaxed"
+            data-es="Antes de continuar, elige cómo quieres navegar: usamos almacenamiento esencial para recordar tu idioma y, si aceptas todas, habilitamos el calendario de Calendly y analítica anónima de visitas."
+            data-en="Before continuing, please choose your preference: we use essential storage to remember your language, and if you accept all, we enable the embedded Calendly widget and anonymous visit analytics."
           >
-            Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly y analítica anónima de visitas.
+            Antes de continuar, elige cómo quieres navegar: usamos almacenamiento esencial para recordar tu idioma y, si aceptas todas, habilitamos el calendario de Calendly y analítica anónima de visitas.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button
+            type="button"
+            id="cookie-accept-btn"
+            data-es="Aceptar todas"
+            data-en="Accept all"
+            class="flex-1 rounded-full bg-warm text-forest px-5 py-3 text-sm font-semibold hover:bg-cream transition-colors cursor-pointer"
+          >
+            Aceptar todas
+          </button>
+          <button
+            type="button"
+            id="cookie-essential-btn"
+            data-es="Solo esenciales"
+            data-en="Essential only"
+            class="flex-1 rounded-full border border-cream/35 px-5 py-3 text-sm font-medium text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+          >
+            Solo esenciales
+          </button>
+        </div>
+        <div class="pt-1 text-center">
           <a
             href="/cookies/"
             data-vt-shared
-            data-es="Ver política"
-            data-en="Cookie policy"
-            class="text-xs text-warm underline underline-offset-4 hover:text-cream"
+            data-es="Ver política de cookies"
+            data-en="View cookie policy"
+            class="text-xs text-warm/90 underline underline-offset-4 hover:text-cream"
           >
-            Ver política
+            Ver política de cookies
           </a>
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              id="cookie-essential-btn"
-              data-es="Solo esenciales"
-              data-en="Essential only"
-              class="rounded-full border border-cream/30 px-3.5 py-1.5 text-xs font-medium text-cream hover:bg-cream/10 transition-colors cursor-pointer"
-            >
-              Solo esenciales
-            </button>
-            <button
-              type="button"
-              id="cookie-accept-btn"
-              data-es="Aceptar"
-              data-en="Accept"
-              class="rounded-full bg-warm text-forest px-4 py-1.5 text-xs font-semibold hover:bg-cream transition-colors cursor-pointer"
-            >
-              Aceptar
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -172,28 +180,38 @@ const schemaOrg = {
           document.head.appendChild(gaScript);
         }
 
-        // Gestión de consentimiento de cookies
-        function syncCookieBannerPadding() {
+        // Gestión de consentimiento de cookies (modal bloqueante con fondo difuminado)
+        function setPageInert(locked) {
+          document.documentElement.classList.toggle('overflow-hidden', locked);
+          document.body.classList.toggle('overflow-hidden', locked);
+          ['header', 'main', 'footer'].forEach((sel) => {
+            const el = document.querySelector(sel);
+            if (!el) return;
+            if (locked) el.setAttribute('inert', '');
+            else el.removeAttribute('inert');
+          });
+        }
+
+        function showCookieModal() {
           const cookieBanner = document.getElementById('cookie-banner');
-          document.body.style.paddingBottom =
-            !cookieBanner || cookieBanner.classList.contains('hidden')
-              ? '0px'
-              : cookieBanner.offsetHeight + 'px';
+          if (!cookieBanner) return;
+          cookieBanner.classList.remove('hidden');
+          setPageInert(true);
+        }
+
+        function hideCookieModal() {
+          const cookieBanner = document.getElementById('cookie-banner');
+          if (cookieBanner) cookieBanner.classList.add('hidden');
+          setPageInert(false);
         }
 
         window.openCookieBanner = function () {
-          const cookieBanner = document.getElementById('cookie-banner');
-          if (cookieBanner) {
-            cookieBanner.classList.remove('hidden');
-            syncCookieBannerPadding();
-          }
+          showCookieModal();
         };
 
         function saveCookieChoice(value) {
           localStorage.setItem('me_cookie_consent', value);
-          const cookieBanner = document.getElementById('cookie-banner');
-          if (cookieBanner) cookieBanner.classList.add('hidden');
-          syncCookieBannerPadding();
+          hideCookieModal();
           if (value === 'all') {
             loadGoogleAnalytics();
           }
@@ -306,16 +324,14 @@ const schemaOrg = {
           updateLangUI(localStorage.getItem('me_lang') || 'es', false, langLabels);
 
           const savedConsent = localStorage.getItem('me_cookie_consent');
-          if (!savedConsent) {
-            if (cookieBanner) {
-              cookieBanner.classList.remove('hidden');
-              syncCookieBannerPadding();
-            }
+          const isPolicyPage =
+            window.location.pathname.startsWith('/cookies') ||
+            window.location.pathname.startsWith('/privacidad');
+
+          if (!savedConsent && !isPolicyPage) {
+            showCookieModal();
           } else {
-            if (cookieBanner) {
-              cookieBanner.classList.add('hidden');
-            }
-            syncCookieBannerPadding();
+            hideCookieModal();
             if (savedConsent === 'all') {
               loadGoogleAnalytics();
             }
@@ -342,7 +358,6 @@ const schemaOrg = {
         }
 
         initPageUI();
-        window.addEventListener('resize', syncCookieBannerPadding);
         document.addEventListener('astro:before-preparation', (event) => {
           const isBack = event.navigationType === 'traverse' || event.direction === 'back';
           const src = event.sourceElement;

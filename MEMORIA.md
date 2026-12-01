@@ -80,7 +80,7 @@ Extraída de las referencias visuales aprobadas (ver también `DESIGN.md` y `src
 - **Optimización de carga:** Calendly se carga de forma diferida al hacer clic; fuentes de Google Fonts no bloqueantes; `prefetch` en enlaces.
 - **Interacciones:** Menú móvil con apertura suave (`grid-template-rows`), tarjetas `.card-lift` nítidas sin borrosidad al hacer hover, canales de contacto como botones con flecha `↗`.
 - **Botón flotante:** Fijo abajo a la derecha (*"Agenda tu Clase"* + etiqueta *"Gratis"* con resplandor sutil), conectado a Calendly, con espacio extra en el footer (`pb-24`) para no tapar enlaces legales.
-- **Cookies y Seguridad:** Banner de consentimiento abajo a la izquierda (`Aceptar` / `Solo esenciales` respetando la carga de Calendly y Google Analytics 4 `G-6MGG251BEV`) y `public/_headers` con cabeceras de seguridad y caché para Cloudflare Workers.
+- **Cookies y Seguridad:** Modal bloqueante con fondo difuminado (`Aceptar todas` / `Solo esenciales` respetando la carga de Calendly y Google Analytics 4 `G-6MGG251BEV`) y `public/_headers` con cabeceras de seguridad y caché para Cloudflare Workers.
 
 ---
 
@@ -94,11 +94,11 @@ Extraída de las referencias visuales aprobadas (ver también `DESIGN.md` y `src
 
 ### Funcionalidad y Configuraciones
 - [ ] **Configurar Calendly (`https://calendly.com/masterenglish530`):** Conectar Google Calendar + Google Meet, definir disponibilidad en hora Argentina (GMT-3), crear evento *"Entrevista inicial + Clase de prueba gratuita"* y sumar preguntas de objetivo y WhatsApp.
-- [ ] **Test de nivel gratuito interactivo (opcional):** Decidir si en `/recursos` hacemos un cuestionario breve autoevaluativo antes de redirigir a Calendly, y subir guías PDF descargables si Natalia tiene material.
+- [x] **Test de nivel en persona:** Confirmado que la evaluación la hace Natalia en vivo en la primera clase gratuita (ya reflejado en `/recursos` y Home). *(Opcional: subir guías PDF descargables si Natalia tiene material).*
 - [ ] **Revisar plazo de cancelación en `/terminos`:** Confirmar con Natalia si mantiene el aviso previo de **24 horas** o prefiere otro plazo.
 
 ### Publicación en Cloudflare (Go-Live)
 - [x] Alojamiento y SSL activo en **Cloudflare Workers** (`https://web.masterenglish530.workers.dev`).
 - [ ] *(Opcional)* Conectar dominio propio en Cloudflare (Custom Domain en Workers, actualizando `astro.config.mjs` / `SITE_URL` y el flujo de GA4 si cambia el dominio).
-- [ ] Ejecutar `npm run build` y `npx wrangler deploy` para publicar los últimos cambios de `dist/` en Cloudflare.
+- [x] Despliegue automático en Cloudflare Workers conectado por `git push` a `main` (`npm run build` + `npx wrangler deploy`).
 - [ ] Verificar en producción: velocidad, vistas en celular/PC, apertura de Calendly, Gmail, WhatsApp, Instagram, banner de cookies y eventos en tiempo real de GA4 (`G-6MGG251BEV`).

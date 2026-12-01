@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-astro';
+import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight, CheckCircle2 } from 'lucide-astro';
 ---
 
 <BaseLayout
   title="Contacto — MasterEnglish"
   description="Agenda tu entrevista inicial y primera clase gratuita en Calendly, o comunícate por WhatsApp y correo con MasterEnglish para iniciar tus clases."
 >
-  <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-4xl mx-auto space-y-10">
-    <div class="space-y-4">
+  <section class="py-14 sm:py-20 px-4 sm:px-8 max-w-6xl mx-auto space-y-10">
+    <div class="space-y-4 max-w-2xl">
       <p
         class="text-xs font-semibold tracking-widest uppercase text-rose-ink"
         data-es="Contacto"
@@ -30,8 +30,8 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="card-lift rounded-3xl bg-forest text-cream p-8 space-y-5 flex flex-col justify-between">
-        <div class="space-y-3">
+      <div class="card-lift rounded-3xl bg-forest text-cream p-7 sm:p-8 space-y-6 flex flex-col justify-between">
+        <div class="space-y-4">
           <h2
             class="font-serif text-2xl text-cream"
             data-es="Reserva tu horario"
@@ -40,12 +40,26 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
             Reserva tu horario
           </h2>
           <p
-            class="text-sm text-cream/80 leading-relaxed"
+            class="text-sm text-cream/85 leading-relaxed"
             data-es="Elige el día y horario que mejor te quede para tu entrevista inicial y clase de prueba gratuita."
             data-en="Choose the day and time that works best for your initial interview and free trial class."
           >
             Elige el día y horario que mejor te quede para tu entrevista inicial y clase de prueba gratuita.
           </p>
+          <ul class="space-y-2.5 text-sm text-cream/90 pt-1 border-t border-cream/15">
+            <li class="flex items-start gap-2.5 pt-2">
+              <CheckCircle2 class="w-4 h-4 text-rose-soft shrink-0 mt-0.5" />
+              <span data-es="Incluye evaluación de nivel en vivo con Natalia" data-en="Includes live level assessment with Natalia">Incluye evaluación de nivel en vivo con Natalia</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-rose-soft shrink-0 mt-0.5" />
+              <span data-es="Modalidad virtual o presencial · 100% sin cargo" data-en="Online or in-person · 100% free of charge">Modalidad virtual o presencial · 100% sin cargo</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-rose-soft shrink-0 mt-0.5" />
+              <span data-es="Definimos el programa y material ideal para ti" data-en="We choose the right program and materials for you">Definimos el programa y material ideal para ti</span>
+            </li>
+          </ul>
         </div>
         <button
           type="button"
@@ -57,7 +71,7 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
         </button>
       </div>
 
-      <div class="card-lift rounded-3xl bg-sand p-7 sm:p-8 border border-forest/8 space-y-4">
+      <div class="card-lift rounded-3xl bg-sand p-6 sm:p-8 border border-forest/8 space-y-4">
         <h2
           class="font-serif text-2xl text-forest"
           data-es="Canales directos"
@@ -70,11 +84,11 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
             href="https://wa.me/5493875648591"
             target="_blank"
             rel="noopener"
-            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
+            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-3.5 sm:px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
           >
-            <span class="flex items-center gap-3">
+            <span class="flex items-center gap-3 min-w-0">
               <MessageCircle class="w-5 h-5 text-rose-ink shrink-0" />
-              <span>
+              <span class="min-w-0">
                 <span class="block text-[11px] uppercase tracking-wider text-olive">WhatsApp</span>
                 <strong class="text-forest">387-5648591</strong>
               </span>
@@ -86,13 +100,13 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=masterenglish530@gmail.com&su=Consulta%20clases%20MasterEnglish"
             target="_blank"
             rel="noopener"
-            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
+            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-3.5 sm:px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
           >
             <span class="flex items-center gap-3 min-w-0">
               <Mail class="w-5 h-5 text-ochre shrink-0" />
               <span class="min-w-0">
                 <span class="block text-[11px] uppercase tracking-wider text-olive" data-es="Correo electrónico" data-en="Email">Correo electrónico</span>
-                <strong class="text-forest block truncate">masterenglish530@gmail.com</strong>
+                <strong class="text-forest block text-[13px] sm:text-sm break-all sm:break-normal">masterenglish530@gmail.com</strong>
               </span>
             </span>
             <ArrowUpRight class="w-4 h-4 text-olive group-hover:text-rose-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
@@ -102,11 +116,11 @@ import { Calendar, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-a
             href="https://instagram.com/masterenglish530"
             target="_blank"
             rel="noopener"
-            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
+            class="group flex items-center justify-between gap-3 rounded-2xl bg-cream border border-forest/12 px-3.5 sm:px-4 py-3 shadow-2xs hover:border-rose/60 hover:-translate-y-0.5 transition-all cursor-pointer"
           >
-            <span class="flex items-center gap-3">
+            <span class="flex items-center gap-3 min-w-0">
               <Instagram class="w-5 h-5 text-rose-ink shrink-0" />
-              <span>
+              <span class="min-w-0">
                 <span class="block text-[11px] uppercase tracking-wider text-olive">Instagram</span>
                 <strong class="text-forest">@masterenglish530</strong>
               </span>
