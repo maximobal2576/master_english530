@@ -24,7 +24,7 @@ const canonicalUrl = Astro.site
 const ogImageUrl = Astro.site
   ? new URL(image, Astro.site).toString()
   : new URL(image, Astro.url).toString();
-const gaId = import.meta.env.PUBLIC_GA_ID || '';
+const gaId = import.meta.env.PUBLIC_GA_ID || 'G-6MGG251BEV';
 const siteUrl = Astro.site?.toString() || 'https://web.masterenglish530.workers.dev';
 const schemaOrg = {
   '@context': 'https://schema.org',
@@ -108,10 +108,10 @@ const schemaOrg = {
           </p>
           <p
             class="text-xs text-cream/85 leading-relaxed"
-            data-es="Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly al agendar tu clase."
-            data-en="We use essential storage to remember your language. If you accept, we enable the embedded Calendly booking widget when you schedule a class."
+            data-es="Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly y analítica anónima de visitas."
+            data-en="We use essential storage to remember your language. If you accept, we enable the embedded Calendly booking widget and anonymous visit analytics."
           >
-            Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly al agendar tu clase.
+            Usamos almacenamiento esencial para recordar tu idioma. Si aceptas, habilitamos el calendario embebido de Calendly y analítica anónima de visitas.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">

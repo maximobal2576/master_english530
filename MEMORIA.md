@@ -1,6 +1,6 @@
 # MEMORIA DEL PROYECTO — MasterEnglish
 
-> Documento vivo de referencia para no perder contexto entre sesiones: qué es el proyecto, su identidad visual, qué ya se construyó, qué herramientas usamos y qué queda pendiente hasta la publicación en Hostinger.
+> Documento vivo de referencia para no perder contexto entre sesiones: qué es el proyecto, su identidad visual, qué ya se construyó, qué herramientas usamos y qué queda pendiente hasta la publicación definitiva.
 
 ---
 
@@ -49,7 +49,7 @@ Extraída de las referencias visuales aprobadas (ver también `DESIGN.md` y `src
 ## 3. Stack Técnico, Skills y Reglas de Trabajo
 
 - **Framework:** **Astro 5** (`output: static`, con `prefetchAll: true` en hover) + **Tailwind CSS v4** + **Lucide Icons** (`lucide-astro`).
-- **Hosting objetivo:** **Hostinger** (se sube el contenido compilado de `dist/` a `public_html/`).
+- **Hosting:** **Cloudflare Workers** (assets estáticos de `dist/` desplegados vía Wrangler en `https://web.masterenglish530.workers.dev`, con opción a conectar dominio propio en Cloudflare).
 - **MCPs configurados en el entorno:** Figma (plugin oficial) + Playwright MCP (`@playwright/mcp` en `mcp_config.json`).
 - **Skills guardadas en `.agents/skills/`:**
   1. **`impeccable`** *(Prioridad #1)*: Estructura `PRODUCT.md` / `DESIGN.md`, modo `Persuade`, auditoría visual y accesibilidad.
@@ -80,7 +80,7 @@ Extraída de las referencias visuales aprobadas (ver también `DESIGN.md` y `src
 - **Optimización de carga:** Calendly se carga de forma diferida al hacer clic; fuentes de Google Fonts no bloqueantes; `prefetch` en enlaces.
 - **Interacciones:** Menú móvil con apertura suave (`grid-template-rows`), tarjetas `.card-lift` nítidas sin borrosidad al hacer hover, canales de contacto como botones con flecha `↗`.
 - **Botón flotante:** Fijo abajo a la derecha (*"Agenda tu Clase"* + etiqueta *"Gratis"* con resplandor sutil), conectado a Calendly, con espacio extra en el footer (`pb-24`) para no tapar enlaces legales.
-- **Cookies y HTTPS:** Banner de consentimiento abajo a la izquierda (`Aceptar` / `Solo esenciales` respetando la carga de Calendly) y `public/.htaccess` con redirección a HTTPS y cabeceras de seguridad para Hostinger.
+- **Cookies y Seguridad:** Banner de consentimiento abajo a la izquierda (`Aceptar` / `Solo esenciales` respetando la carga de Calendly y Google Analytics 4 `G-6MGG251BEV`) y `public/_headers` con cabeceras de seguridad y caché para Cloudflare Workers.
 
 ---
 
@@ -97,8 +97,8 @@ Extraída de las referencias visuales aprobadas (ver también `DESIGN.md` y `src
 - [ ] **Test de nivel gratuito interactivo (opcional):** Decidir si en `/recursos` hacemos un cuestionario breve autoevaluativo antes de redirigir a Calendly, y subir guías PDF descargables si Natalia tiene material.
 - [ ] **Revisar plazo de cancelación en `/terminos`:** Confirmar con Natalia si mantiene el aviso previo de **24 horas** o prefiere otro plazo.
 
-### Publicación en Hostinger (Go-Live)
-- [ ] Contratar hosting + dominio en Hostinger (y crear los correos institucionales si se usan con el dominio propio).
-- [ ] Activar el **certificado SSL gratuito** en hPanel de Hostinger (para que el `.htaccess` fuerce `https://` sin errores).
-- [ ] Ejecutar `npm run build` y subir el contenido completo de la carpeta `dist/` dentro de `public_html/` en Hostinger.
-- [ ] Verificar en producción: velocidad, vistas en celular/PC, apertura de Calendly, Gmail, WhatsApp, Instagram y banner de cookies.
+### Publicación en Cloudflare (Go-Live)
+- [x] Alojamiento y SSL activo en **Cloudflare Workers** (`https://web.masterenglish530.workers.dev`).
+- [ ] *(Opcional)* Conectar dominio propio en Cloudflare (Custom Domain en Workers, actualizando `astro.config.mjs` / `SITE_URL` y el flujo de GA4 si cambia el dominio).
+- [ ] Ejecutar `npm run build` y `npx wrangler deploy` para publicar los últimos cambios de `dist/` en Cloudflare.
+- [ ] Verificar en producción: velocidad, vistas en celular/PC, apertura de Calendly, Gmail, WhatsApp, Instagram, banner de cookies y eventos en tiempo real de GA4 (`G-6MGG251BEV`).
